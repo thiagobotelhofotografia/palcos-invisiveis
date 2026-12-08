@@ -279,5 +279,254 @@ window.addEventListener("load",function(){setTimeout(function(){
   });
 },1500);});
 </script>
+<script>
+/* PT | EN — tradução do site (Thiago Botelho Fotografia) */
+(()=>{
+'use strict';
+const KEY='pi-lang';
+let saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
+const q=new URLSearchParams(location.search).get('lang');
+const auto=((navigator.languages&&navigator.languages[0])||navigator.language||'pt').toLowerCase().startsWith('pt')?'pt':'en';
+const L=(q==='en'||q==='pt')?q:(saved==='en'||saved==='pt')?saved:auto;
+if(q==='en'||q==='pt'){try{localStorage.setItem(KEY,q)}catch(e){}}
+/* Quem escolheu o idioma no botão não quer que o navegador traduza de novo por cima */
+if((q==='en'||q==='pt')||(saved==='en'||saved==='pt')){const h=document.documentElement;h.classList.add('notranslate');h.setAttribute('translate','no');
+  if(!document.querySelector('meta[name="google"]')){const m=document.createElement('meta');m.name='google';m.content='notranslate';document.head.appendChild(m)}}
+
+/* ---------- Botão PT | EN ---------- */
+const st=document.createElement('style');st.textContent=`
+.lang{display:flex;align-items:center;gap:6px;font:600 12px/1 var(--sans);letter-spacing:.14em}
+.lang span{color:var(--muted)}
+.lang button{background:none;border:0;padding:8px 2px;min-width:28px;min-height:36px;cursor:pointer;color:var(--muted);font:inherit;letter-spacing:inherit}
+.lang button:hover{color:var(--ink)}
+.lang button[aria-pressed="true"]{color:var(--gold);text-decoration:underline;text-underline-offset:6px}
+@media (max-width:1279px){.nav .lang span{display:none}.nav .lang{font-size:16px;gap:14px;margin-top:10px}.nav .lang button{min-width:48px;min-height:48px;border:1px solid var(--line);border-radius:99px}.nav .lang button[aria-pressed="true"]{border-color:var(--gold);text-decoration:none}}`;document.head.appendChild(st);
+
+
+const sw=document.createElement('div');sw.className='lang';sw.setAttribute('role','group');sw.setAttribute('aria-label',L==='en'?'Language':'Idioma');
+sw.innerHTML=`<button type="button" data-l="pt" aria-pressed="${L==='pt'}" lang="pt-BR" title="Português">PT</button><span aria-hidden="true">|</span><button type="button" data-l="en" aria-pressed="${L==='en'}" lang="en" title="English">EN</button>`;
+const navEl=document.getElementById('nav');if(navEl)navEl.appendChild(sw);
+sw.addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b||b.dataset.l===L)return;
+  try{localStorage.setItem(KEY,b.dataset.l)}catch(x){}
+  const u=new URL(location.href);u.searchParams.delete('lang');if(b.dataset.l==='en')u.searchParams.set('lang','en');location.replace(u.toString());});
+if(L!=='en')return;
+document.documentElement.lang='en';
+
+const NAMES={};const N=t=>t;
+const D={
+ /* gerais / cabeçalho / rodapé */
+ 'Pular para o conteúdo':'Skip to content','Palcos Invisíveis — início':'Palcos Invisíveis — home','Abrir menu':'Open menu','Fechar menu':'Close menu','Principal':'Main',
+ 'O projeto':'The project','Como funciona':'How it works','Artistas':'Artists','Sou artista · Quero participar':'I’m an artist · I want to join','Sou artista':'I’m an artist',
+ 'Encontrar artista':'Find an artist','Explorar':'Explore','Perfis':'Profiles','Siga a plataforma:':'Follow the platform:','Fotografia:':'Photography:',
+ 'Uma vitrine digital para os artistas que fazem de São Paulo o seu palco.':'A digital showcase for the artists who make São Paulo their stage.',
+ '© 2026 Palcos Invisíveis · Protótipo demonstrativo · São Paulo, Brasil':'© 2026 Palcos Invisíveis · Demo prototype · São Paulo, Brazil',
+ '© 2026 Palcos Invisíveis · Protótipo demonstrativo ·':'© 2026 Palcos Invisíveis · Demo prototype ·','Página inicial':'Home page',
+ 'Fechar':'Close','Em breve':'Coming soon','Entendi':'Got it','Contato em breve':'Contact coming soon','Instagram em breve':'Instagram coming soon',
+ 'O WhatsApp autorizado de Nourrant ainda não foi cadastrado. Assim que o número for informado, este botão abrirá a conversa diretamente com o artista.':'Nourrant’s authorised WhatsApp number hasn’t been added yet. Once it is, this button will open a chat directly with the artist.',
+ 'O canal de inscrição de artistas ainda não foi configurado. Em breve, este botão abrirá uma conversa direta com a equipe do projeto.':'The artist sign-up channel hasn’t been set up yet. Soon this button will open a direct chat with the project team.',
+ 'O perfil oficial do Instagram de Nourrant ainda não foi informado.':'Nourrant’s official Instagram profile hasn’t been added yet.',
+ /* página inicial */
+ 'Apresentação':'Introduction','Nourrant toca violão sentado em uma plataforma de metrô de São Paulo':'Nourrant plays guitar sitting on a São Paulo metro platform',
+ 'São Paulo · Ruas · Estações · Trens':'São Paulo · Streets · Stations · Trains',
+ 'Todo talento merece um palco.':'Every talent deserves a stage.','Todo talento':'Every talent','merece um':'deserves a','palco.':'stage.',
+ 'Palcos Invisíveis é uma vitrine digital de artistas que fazem da cidade o seu palco. Conheça o trabalho, escolha quem combina com a sua ocasião e fale direto com o artista.':'Palcos Invisíveis (“Invisible Stages”) is a digital showcase of artists who turn the city into their stage. Discover their work, choose who suits your occasion and talk directly to the artist.',
+ 'Descobrir artistas':'Discover artists','Entenda o projeto':'About the project','É artista?':'Are you an artist?',
+ 'Nourrant · Metrô de São Paulo':'Nourrant · São Paulo Metro','Foto':'Photo',
+ 'Voz e violão':'Vocals & guitar','Samba':'Samba','Jazz':'Jazz','Dança':'Dance','Teatro de rua':'Street theatre','Palhaços':'Clowns','Saxofone':'Saxophone','Violino':'Violin','MPB':'MPB','Circo':'Circus','Pop acústico':'Acoustic pop','Música ao vivo':'Live music','Aniversários':'Birthdays','Casamentos':'Weddings','Bares':'Bars','Eventos':'Events',
+ 'São Paulo está cheia de artistas incríveis — músicos, dançarinos, atores, palhaços — se apresentando para quem passa.':'São Paulo is full of amazing artists — musicians, dancers, actors, clowns — performing for whoever walks by.',
+ 'Falta um lugar':'What’s missing is a place','onde também possam ser encontrados.':'where they can also be found.',
+ 'O Palcos Invisíveis é um catálogo para descobrir e entrar em contato com artistas. Começamos pelos talentos que se apresentam nas ruas, estações e transportes da cidade, da música à dança, do teatro ao circo: gente que milhares de pessoas veem todos os dias, mas que quase ninguém sabe como chamar para uma festa.':'Palcos Invisíveis is a catalogue for discovering and contacting artists. We start with the talents who perform on the city’s streets, stations and public transport, from music to dance, from theatre to circus: people thousands see every day, yet almost nobody knows how to book for a party.',
+ 'Cada artista apresenta um perfil profissional, com fotografias, vídeo, biografia, linguagem artística, estilo, repertório ou espetáculo e um botão de WhatsApp. Você explora, escolhe, conversa e combina diretamente com quem vai subir no palco da sua ocasião.':'Each artist has a professional profile with photos, video, biography, art form, style, repertoire or show, and a WhatsApp button. You browse, choose, chat and agree everything directly with the person who will take the stage at your occasion.',
+ 'Ver como funciona':'See how it works','Exemplo de como é a página de um artista':'Example of an artist’s page',
+ 'Nourrant em pé na plataforma, com o violão ao lado':'Nourrant standing on the platform, with the guitar beside him',
+ 'Artista em destaque':'Featured artist','Voz, violão e pandeirola':'Vocals, guitar & tambourine','Linguagem':'Art form','Portfólio':'Portfolio','Disponível':'Available','Contato':'Contact','WhatsApp direto':'Direct WhatsApp','Chamar no WhatsApp':'Message on WhatsApp',
+ 'Fotos profissionais':'Professional photos','Vídeo de apresentação':'Showreel video','Contato direto':'Direct contact',
+ 'Visibilidade':'Visibility','Encontre talentos da cidade para sua próxima ocasião.':'Find the city’s talent for your next occasion.',
+ 'Material profissional':'Professional material','Conheça os artistas por meio de fotografias, vídeos e apresentações.':'Get to know the artists through photos, videos and performances.',
+ 'Quem contrata fala com o artista pelo WhatsApp. Sem comissão da plataforma no contato direto.':'Whoever books talks to the artist on WhatsApp. No platform commission on direct contact.',
+ 'Para quem contrata':'For those who book','Do palco da rua':'From the street stage','ao seu evento.':'to your event.',
+ 'Quatro passos simples para encontrar o artista certo. A conversa e o combinado são sempre diretamente com ele.':'Four simple steps to find the right artist. The conversation and the agreement are always directly with them.',
+ 'Descubra':'Discover','Busque por linguagem artística, instrumento ou estilo de apresentação.':'Search by art form, instrument or performance style.',
+ 'Conheça':'Get to know','Veja fotos, vídeo, biografia e repertório na página de cada artista.':'See photos, video, biography and repertoire on each artist’s page.',
+ 'Converse':'Chat','Chame pelo WhatsApp e consulte disponibilidade, formato e condições.':'Message them on WhatsApp and ask about availability, format and terms.',
+ 'Combine':'Agree','Feche os detalhes direto com o artista. Nesse contato, a plataforma não cobra comissão.':'Settle the details directly with the artist. The platform charges no commission on this contact.',
+ 'Para qualquer ocasião':'For any occasion','Outras ocasiões':'Other occasions',
+ 'Conheça quem':'Meet those','já está no palco.':'already on stage.',
+ 'Cada perfil reúne fotografias, vídeo e um contato direto. Comece pelo artista em destaque ou explore por estilo.':'Each profile brings together photos, video and direct contact. Start with the featured artist or browse by style.',
+ 'Ver perfil de Nourrant':'View Nourrant’s profile','Nourrant com o violão em primeiro plano':'Nourrant with the guitar in the foreground',
+ 'Entre plataformas, trilhos e acordes, a música encontra espaço no cotidiano da cidade. Um artista que ocupa São Paulo com voz, violão, pandeirola, presença e movimento.':'Between platforms, rails and chords, music finds its place in the city’s daily life. An artist who fills São Paulo with voice, guitar, tambourine, presence and movement.',
+ '10 fotografias':'10 photographs','Vídeo':'Video','Ver perfil completo':'View full profile','Chamar Nourrant':'Message Nourrant',
+ 'Filtrar por estilo':'Filter by style','Todos':'All','Instrumental':'Instrumental','Teatro e circo':'Theatre & circus',
+ 'Buscar artista, linguagem ou estilo':'Search for an artist, art form or style','Nome, linguagem ou estilo':'Name, art form or style',
+ 'Retrato de Nourrant sorrindo':'Portrait of Nourrant smiling','Perfil real':'Real profile','Perfil de exemplo':'Sample profile',
+ 'Voz e violão · São Paulo':'Vocals & guitar · São Paulo','Conhecer o artista':'Meet the artist','Música':'Music','Hip hop':'Hip hop','Dança de rua':'Street dance','Palhaço':'Clown',
+ 'Nenhum artista encontrado.':'No artists found.','Tente outro nome, instrumento ou estilo.':'Try another name, instrument or style.',
+ 'Protótipo demonstrativo: apenas o perfil de Nourrant usa fotografias reais. Os outros seis perfis são exemplos fictícios e serão substituídos pelos artistas da turma piloto.':'Demo prototype: only Nourrant’s profile uses real photographs. The other six profiles are fictional examples and will be replaced by artists from the pilot group.',
+ /* para artistas */
+ 'Apresentação para artistas':'Introduction for artists','Artista em movimento tocando violão diante das portas de um trem':'Artist in motion playing guitar in front of train doors',
+ 'O que você recebe':'What you get','Valores':'Pricing','Pagamento':'Payment','Dúvidas':'FAQ','Quero contratar um artista':'I want to book an artist','Quero participar':'I want to join',
+ 'Para artistas · Turma piloto':'For artists · Pilot group','Seu talento merece':'Your talent deserves','um':'a','portfólio':'portfolio','à altura.':'to match.',
+ 'Fazemos um ensaio com você: 10 fotografias profissionais e um vídeo de apresentação de até 6 minutos. Esse material vira o seu portfólio aqui no site, numa página só sua, que apresenta o seu trabalho para quem quer contratar durante 6 meses.':'We do a photo shoot with you: 10 professional photographs and a showreel video of up to 6 minutes. This material becomes your portfolio here on the site, on a page of your own that presents your work to people looking to book, for 6 months.',
+ 'Quero entrar na turma piloto':'I want to join the pilot group','Conte sobre o seu trabalho e vamos conversar sobre a turma piloto. Sem compromisso nesta fase.':'Tell us about your work and let’s talk about the pilot group. No commitment at this stage.',
+ 'O ensaio':'The shoot','10 fotos + 1 vídeo':'10 photos + 1 video','No site':'On the site','Portfólio ativo por 6 meses':'Portfolio live for 6 months','Depois':'Afterwards','Renova se quiser continuar':'Renew if you want to stay','WhatsApp direto com você':'Direct WhatsApp to you',
+ 'Um ensaio que vira':'A shoot that becomes','o seu portfólio.':'your portfolio.',
+ 'As fotos e o vídeo do ensaio vão para a sua página no Palcos Invisíveis e apresentam o seu trabalho para quem procura um artista. O portfólio fica ativo por 6 meses.':'The photos and video from the shoot go onto your page on Palcos Invisíveis and present your work to people looking for an artist. The portfolio stays live for 6 months.',
+ 'Uma sessão para produzir 10 fotografias profissionais e gravar 1 vídeo de apresentação de até 6 minutos.':'One session to produce 10 professional photographs and record 1 showreel video of up to 6 minutes.',
+ 'Seu portfólio no site':'Your portfolio on the site','As fotos e o vídeo vão para uma página só sua, com biografia, repertório e um botão de WhatsApp.':'The photos and video go onto a page of your own, with biography, repertoire and a WhatsApp button.',
+ '6 meses no ar':'6 months online','Seu portfólio fica ativo e visível para quem quer contratar durante 6 meses.':'Your portfolio stays live and visible to people looking to book for 6 months.',
+ 'Renovação, se quiser':'Renewal, if you want',
+ 'A renovação não é obrigatória. Para continuar no site, você renova o portfólio com um novo ensaio e ganha mais 6 meses no ar. Se não renovar, sua página sai do site.':'Renewal is optional. To stay on the site, you renew your portfolio with a new shoot and get another 6 months online. If you don’t renew, your page is taken down.',
+ 'A ideia':'The idea','Você já é visto todos os dias. Falta ser':'People already see you every day. Now it’s time to be','encontrado.':'found.',
+ 'Milhares de pessoas passam, aplaudem e filmam seu trabalho nas ruas, estações e trens de São Paulo. Quase nenhuma sabe como chamar você para um aniversário, um casamento, um bar ou um evento.':'Thousands of people walk past, applaud and film your work on São Paulo’s streets, stations and trains. Almost none of them know how to book you for a birthday, a wedding, a bar or an event.',
+ 'O Palcos Invisíveis é a vitrine que resolve isso: uma página profissional com suas melhores fotos e vídeos, biografia, estilo e repertório, e um botão de WhatsApp para quem quer contratar falar direto com você.':'Palcos Invisíveis is the showcase that solves this: a professional page with your best photos and videos, biography, style and repertoire, and a WhatsApp button so people who want to book you can talk to you directly.',
+ 'Ver um perfil completo':'See a full profile','Exemplo de perfil de artista':'Example of an artist profile','Repertório':'Repertoire','A confirmar':'To be confirmed',
+ 'Tudo para':'Everything you need','ser visto':'to be seen','e ser chamado.':'and booked.',
+ 'Um ensaio profissional, uma página só sua e seis meses de divulgação: tudo para você ser encontrado por quem quer contratar.':'A professional shoot, a page of your own and six months of promotion: everything you need to be found by people who want to book you.',
+ 'Página individual no site':'Your own page on the site','Seu portfólio com 10 fotos, um vídeo, biografia, linguagem artística, repertório e contato direto, publicado por até 6 meses.':'Your portfolio with 10 photos, a video, biography, art form, repertoire and direct contact, published for up to 6 months.',
+ '10 fotos + 1 vídeo de até 6 minutos':'10 photos + 1 video of up to 6 minutes','Uma sessão de fotografia e gravação de um único vídeo de apresentação a cada contratação ou renovação semestral.':'One photo session and the recording of a single showreel video for each six-month sign-up or renewal.',
+ 'Local do ensaio e agendamento':'Shoot location and scheduling',
+ 'O valor do pacote não inclui locação de estúdio ou de qualquer outro espaço. Cabe ao artista escolher e providenciar o local, arcar com eventuais custos de locação e consultar a disponibilidade do fotógrafo antes de confirmar a sessão.':'The package price does not include studio hire or any other venue. The artist chooses and arranges the location, covers any hire costs and checks the photographer’s availability before confirming the session.',
+ 'Botão de WhatsApp direto':'Direct WhatsApp button','Quem contrata chama você sem intermediários e sem comissão da plataforma.':'People who book reach you with no middlemen and no platform commission.',
+ 'Busca por linguagem, instrumento e estilo':'Search by art form, instrument and style','Seu perfil aparece para quem procura exatamente o que você faz.':'Your profile shows up for people looking for exactly what you do.',
+ 'Manutenção da página':'Page updates','Repertório e descrição podem ser atualizados a cada 2 meses. Mudanças de WhatsApp ou Instagram são realizadas em até 24 horas após a solicitação.':'Repertoire and description can be updated every 2 months. WhatsApp or Instagram changes are made within 24 hours of the request.',
+ 'O resultado':'The result','Um ensaio que':'A shoot that','conta a sua história.':'tells your story.',
+ 'Conheça o perfil de Nourrant: uma seleção de 10 fotografias e um vídeo de apresentação em uma página própria.':'See Nourrant’s profile: a selection of 10 photographs and a showreel video on a page of his own.',
+ 'Retrato de Nourrant com o violão':'Portrait of Nourrant with the guitar','Nourrant em um salto na plataforma':'Nourrant jumping on the platform','Nourrant sorrindo':'Nourrant smiling','Mãos de Nourrant no violão':'Nourrant’s hands on the guitar','Nourrant parado enquanto um trem passa':'Nourrant standing still as a train passes',
+ 'Ver o perfil completo':'See the full profile',
+ 'Nossos compromissos':'Our commitments','Transparência':'Transparency','desde o primeiro dia.':'from day one.',
+ 'Um projeto que depende de confiança precisa ser claro sobre o que faz, o que cobra e o que não promete.':'A project that depends on trust has to be clear about what it does, what it charges and what it doesn’t promise.',
+ 'Contato direto, sem comissão':'Direct contact, no commission','A conversa entre contratante e artista acontece sem a plataforma no meio e sem taxa sobre o contato.':'The conversation between client and artist happens without the platform in the middle and with no fee on the contact.',
+ 'Imagem sempre autorizada':'Image always authorised','Só publicamos fotos e vídeos de quem autorizou o uso da própria imagem.':'We only publish photos and videos of people who have authorised the use of their image.',
+ 'Respeito às regras':'Respect for the rules','As gravações em estações e transportes seguem as regras de cada local e são agendadas com antecedência.':'Recordings in stations and on public transport follow each location’s rules and are scheduled in advance.',
+ 'Sem promessas vazias':'No empty promises','Damos visibilidade e facilitamos o contato, mas não prometemos nem garantimos contratações.':'We give visibility and make contact easy, but we don’t promise or guarantee bookings.',
+ 'Quanto custa':'The cost of',
+ 'Um valor por semestre, com o ensaio e os 6 meses de portfólio ativo no site. Ao final, você decide se quer renovar.':'One price per six months, covering the shoot and 6 months of live portfolio on the site. At the end, you decide whether to renew.',
+ 'O que está incluído':'What’s included','10 fotografias profissionais, 1 vídeo de apresentação de até 6 minutos e sua página no Palcos Invisíveis por 6 meses.':'10 professional photographs, 1 showreel video of up to 6 minutes and your page on Palcos Invisíveis for 6 months.',
+ 'Renovação opcional':'Optional renewal','Não é obrigatório renovar. Mas, para continuar no site depois dos 6 meses, o portfólio precisa ser renovado com um novo ensaio.':'Renewing is optional. But to stay on the site after 6 months, the portfolio must be renewed with a new shoot.',
+ 'Local do ensaio':'Shoot location','Locação de estúdio ou de espaço não está incluída. O artista providencia o local e confirma a disponibilidade do fotógrafo.':'Studio or venue hire is not included. The artist arranges the location and confirms the photographer’s availability.',
+ 'Valores para artistas':'Pricing for artists','valor total por semestre':'total per six months','Inclui':'Includes','10 fotografias profissionais':'10 professional photographs','1 vídeo de apresentação de até 6 minutos':'1 showreel video of up to 6 minutes',
+ 'e seu perfil publicado no Palcos Invisíveis por até 6 meses.':'and your profile published on Palcos Invisíveis for up to 6 months.',
+ 'no ato da contratação':'upfront, at sign-up','por mês, durante mais 5 meses':'per month, for 5 more months','Importante:':'Important:',
+ 'no pagamento recorrente, são R$ 150 no ato':'with recurring payment, it’s R$ 150 upfront','mais cinco cobranças mensais de R$ 30':'plus five monthly charges of R$ 30',', totalizando R$ 300.':', totalling R$ 300.',
+ 'Renovação opcional: para continuar no site depois de 6 meses, é só renovar o portfólio':'Optional renewal: to stay on the site after 6 months, just renew your portfolio',
+ 'Pix ou cartão: pagamento integral de R$ 300 (no cartão, acrescido das taxas da operadora)':'Pix or card: full payment of R$ 300 (card payments include the card processing fees)',
+ 'Recorrência: cobrança enviada mensalmente por e-mail; arquivos entregues após a última parcela':'Recurring: a monthly charge sent by email; files delivered after the last instalment',
+ 'Local do ensaio:':'Shoot location:','locação não incluída. O artista providencia o espaço e confirma a disponibilidade do fotógrafo.':'venue hire not included. The artist arranges the space and confirms the photographer’s availability.',
+ 'Para aparecer no site, o portfólio precisa estar ativo: dentro dos 6 meses e com os pagamentos em dia. A renovação não é obrigatória nem automática. Se quiser continuar, você renova para o semestre seguinte.':'To appear on the site, the portfolio must be active: within the 6 months and with payments up to date. Renewal is neither mandatory nor automatic. If you want to continue, you renew for the next six months.',
+ 'Pagamento e entrega':'Payment & delivery','Três formas de pagar.':'Three ways to pay.','Um mesmo portfólio.':'The same portfolio.',
+ 'O pacote custa R$ 300 por semestre. A forma de pagamento determina quando você recebe os arquivos de fotos e vídeo.':'The package costs R$ 300 per six months. The payment method determines when you receive the photo and video files.',
+ '01 · À vista':'01 · Upfront','Pix':'Pix','Pagamento integral na contratação ou renovação. Você recebe os arquivos das 10 fotos e do vídeo após a produção e finalização do material.':'Full payment at sign-up or renewal. You receive the files for the 10 photos and the video once the material has been produced and finalised.',
+ '02 · Integral':'02 · In full','Cartão de crédito':'Credit card','+ taxas':'+ fees','Pagamento integral por cartão, com acréscimo das taxas da operadora. Os arquivos são entregues após a produção e finalização do material.':'Full payment by card, plus the card processing fees. Files are delivered once the material has been produced and finalised.',
+ '03 · Mensal':'03 · Monthly','Cobrança recorrente':'Recurring payment','R$ 150 no ato e mais cinco cobranças mensais enviadas por e-mail.':'R$ 150 upfront plus five monthly charges sent by email.',
+ 'Os arquivos das fotos e do vídeo são entregues somente após o pagamento da quinta e última parcela mensal, ao final do ciclo de 6 meses.':'The photo and video files are delivered only after the fifth and final monthly instalment is paid, at the end of the 6-month cycle.',
+ 'Em todas as modalidades, o perfil fica publicado por até 6 meses, desde que o contrato esteja vigente e os pagamentos estejam em dia. O pagamento recorrente não significa renovação automática do contrato.':'With every option, the profile stays published for up to 6 months, as long as the contract is in force and payments are up to date. Recurring payment does not mean the contract renews automatically.',
+ 'Perguntas':'Frequently asked','frequentes.':'questions.','Ficou com alguma dúvida? Converse com a gente.':'Still have questions? Talk to us.','Falar com o projeto':'Talk to the project',
+ 'Quanto custa para o artista?':'How much does it cost the artist?',
+ 'O investimento é de R$ 300 por semestre: 10 fotografias, um vídeo de apresentação de até 6 minutos e a página hospedada por até 6 meses. A renovação não é obrigatória. Se quiser continuar no site depois desse período, a renovação inclui um novo ensaio e mais 6 meses de portfólio ativo, pelo mesmo valor de R$ 300.':'The investment is R$ 300 per six months: 10 photographs, a showreel video of up to 6 minutes and your page hosted for up to 6 months. Renewal is optional. If you want to stay on the site after that period, renewal includes a new shoot and another 6 months of live portfolio, for the same R$ 300.',
+ 'Como posso pagar?':'How can I pay?',
+ 'Você pode pagar R$ 300 à vista por Pix, R$ 300 mais as taxas da operadora no cartão de crédito, ou por cobrança recorrente: R$ 150 no ato e mais cinco cobranças de R$ 30 enviadas mensalmente por e-mail.':'You can pay R$ 300 upfront by Pix (Brazilian instant transfer), R$ 300 plus card processing fees by credit card, or by recurring payment: R$ 150 upfront plus five charges of R$ 30 sent monthly by email.',
+ 'Preciso ser músico?':'Do I have to be a musician?','Não. A plataforma é para artistas de rua de qualquer linguagem: música, dança, teatro, circo, palhaçaria e outras artes de apresentação.':'No. The platform is for street artists of any art form: music, dance, theatre, circus, clowning and other performing arts.',
+ 'Quantas fotos e vídeos eu recebo?':'How many photos and videos do I get?','São 10 fotografias profissionais e um único vídeo de apresentação de até 6 minutos por contratação ou renovação semestral.':'You get 10 professional photographs and a single showreel video of up to 6 minutes per six-month sign-up or renewal.',
+ 'A plataforma cobra comissão das contratações?':'Does the platform take a commission on bookings?',
+ 'No contato direto pelo site, não. Se um contratante preferir que o responsável pelo projeto selecione e intermedie a contratação, uma comissão poderá ser cobrada, sempre previamente acordada com todas as partes.':'Not on direct contact through the site. If a client prefers the project lead to select and arrange the booking, a commission may be charged, always agreed in advance with everyone involved.',
+ 'A plataforma garante contratações?':'Does the platform guarantee bookings?','Não. Damos visibilidade, um portfólio profissional e um canal direto de contato, mas cada contratação depende do interesse e da combinação entre contratante e artista.':'No. We provide visibility, a professional portfolio and a direct contact channel, but each booking depends on the interest of, and agreement between, client and artist.',
+ 'E as fotos e gravações nas estações?':'What about photos and recordings in stations?','Só publicamos imagens de quem autorizou o uso. As sessões são agendadas e seguem as regras de cada estação ou transporte; sempre que possível, acontecem no seu local de apresentação.':'We only publish images of people who have authorised their use. Sessions are scheduled and follow the rules of each station or transport system; whenever possible, they take place where you perform.',
+ 'Quando começa?':'When does it start?','Estamos formando a turma piloto, com cerca de 15 artistas. Chame a gente pelo botão “Quero participar” e conversamos sobre as próximas vagas.':'We’re putting together the pilot group of about 15 artists. Reach us through the “I want to join” button and we’ll talk about the next openings.',
+ 'Quando recebo os arquivos?':'When do I receive the files?','No Pix e no cartão com pagamento integral, as 10 fotos e o vídeo são entregues após a produção e finalização. Na cobrança recorrente, os arquivos são entregues somente ao final dos 6 meses, após a quitação da última das cinco parcelas mensais.':'With Pix or full card payment, the 10 photos and the video are delivered once produced and finalised. With recurring payment, the files are delivered only at the end of the 6 months, after the last of the five monthly instalments is paid.',
+ 'O ensaio inclui estúdio ou locação de espaço?':'Does the shoot include a studio or venue hire?','Não. O valor de R$ 300 não inclui custos de locação de estúdio ou de qualquer outro ambiente. O artista é responsável por encontrar e providenciar o local do ensaio, assumir eventuais despesas de locação e consultar a disponibilidade do fotógrafo para agendar a sessão.':'No. The R$ 300 does not include studio or any other venue hire. The artist is responsible for finding and arranging the shoot location, covering any hire costs and checking the photographer’s availability to schedule the session.',
+ 'Posso atualizar meu perfil?':'Can I update my profile?','Sim. Repertório, descrição e outras informações editoriais podem ser atualizados a cada 2 meses. Mudanças de WhatsApp ou Instagram são realizadas em até 24 horas após a solicitação.':'Yes. Repertoire, description and other editorial details can be updated every 2 months. WhatsApp or Instagram changes are made within 24 hours of the request.',
+ 'O que acontece se eu não renovar ou atrasar o pagamento?':'What happens if I don’t renew or pay late?','A renovação não é obrigatória. Se você não renovar, sua página sai do site ao fim dos 6 meses. Para continuar aparecendo, o portfólio precisa estar ativo: dentro dos 6 meses e com os pagamentos em dia. Atrasos podem suspender a exibição do perfil até a regularização.':'Renewal is optional. If you don’t renew, your page comes off the site at the end of the 6 months. To keep appearing, the portfolio must be active: within the 6 months and with payments up to date. Late payments may suspend the profile until they are settled.',
+ 'Sua arte também merece':'Your art deserves','ser vista.':'to be seen, too.','Ver artistas':'See artists','Para artistas':'For artists','Para contratar':'To book',
+ /* perfil Nourrant */
+ 'Todos os artistas':'All artists','Sobre':'About','Fotos':'Photos','Instagram':'Instagram','Assistir ao vídeo':'Watch the video',
+ 'Nourrant parado na plataforma com o violão enquanto um trem passa em movimento':'Nourrant standing on the platform with his guitar as a train speeds past',
+ 'Artista em destaque · São Paulo':'Featured artist · São Paulo','Entre plataformas, trilhos e acordes, a música encontra espaço no cotidiano da cidade.':'Between platforms, rails and chords, music finds its place in the city’s daily life.',
+ 'Cidade':'City','Estilo e repertório':'Style & repertoire','Rock nacional · MPB · Pop · Samba':'Brazilian rock · MPB · Pop · Samba','WhatsApp e Instagram':'WhatsApp & Instagram',
+ 'Foto · Thiago Botelho':'Photo · Thiago Botelho','Conheça o artista':'Meet the artist','A cidade como cenário.':'The city as a backdrop.','A música como expressão.':'Music as expression.',
+ 'Nas fotografias, Nourrant aparece em diferentes momentos com seu violão, que acompanha sua voz: entre plataformas, bancos e portas dos trens. O ensaio alterna movimento e contemplação, com a energia das poses em ação, a intimidade dos retratos e o contraste entre o músico e a arquitetura do transporte público.':'In the photographs, Nourrant appears at different moments with the guitar that accompanies his voice: among platforms, benches and train doors. The shoot alternates movement and contemplation, with the energy of action poses, the intimacy of the portraits and the contrast between the musician and the architecture of public transport.',
+ 'O resultado é o retrato de um artista que ocupa a cidade com voz, violão, pandeirola e presença, e que pode ser consultado para a sua ocasião.':'The result is a portrait of an artist who fills the city with voice, guitar, tambourine and presence, and who can be booked for your occasion.',
+ 'Entre plataformas, trilhos e acordes.':'Between platforms, rails and chords.',
+ 'Texto editorial elaborado a partir das fotografias. Biografia, lista de músicas, trajetória e detalhes da performance serão confirmados com o artista.':'Editorial text based on the photographs. Biography, song list, career and performance details will be confirmed with the artist.',
+ 'Assista':'Watch','em movimento.':'in motion.','Fotografias mostram presença; o vídeo mostra a música acontecendo.':'Photographs show presence; the video shows the music happening.',
+ 'Reproduzir vídeo de Nourrant':'Play Nourrant’s video','Assistir agora':'Watch now','Se o vídeo não carregar,':'If the video doesn’t load,','assista direto no YouTube':'watch it directly on YouTube','Vídeo de Nourrant':'Nourrant’s video',
+ 'Ensaio fotográfico · 10 imagens':'Photo shoot · 10 images','em imagens.':'in pictures.',
+ 'Um olhar documental sobre presença, movimento e identidade artística no metrô de São Paulo. Cada fotografia é exibida inteira, sem cortes.':'A documentary look at presence, movement and artistic identity in the São Paulo metro. Each photograph is shown in full, uncropped.',
+ 'Ensaio fotográfico de Nourrant. Use as setas do teclado para navegar.':'Nourrant’s photo shoot. Use the arrow keys to navigate.','carrossel':'carousel',
+ 'Plataforma':'Platform','Presença':'Presence','Movimento':'Movement',
+ 'A plataforma inteira como palco.':'The whole platform as a stage.','Mãos, cordas e atenção.':'Hands, strings and focus.','O violão em primeiro plano.':'The guitar in the foreground.','Olhar direto, sorriso aberto.':'Direct gaze, open smile.','De pé, com o violão como companhia.':'Standing, with the guitar for company.','Passo a passo, violão em punho.':'Step by step, guitar in hand.','Uma pausa no vão do trem.':'A pause in the train doorway.','Suspenso no ar, entre um trilho e outro.':'Suspended in the air, between one rail and the next.','Reflexos nas portas de vidro.':'Reflections in the glass doors.','O trem passa. Ele fica.':'The train passes. He stays.',
+ 'Nourrant sentado em um banco azul da plataforma, tocando violão sob a estrutura do metrô':'Nourrant seated on a blue platform bench, playing guitar beneath the metro structure',
+ 'Nourrant em close, tocando um violão decorado com adesivos':'Close-up of Nourrant playing a sticker-covered guitar','Nourrant segura o violão em primeiro plano, olhando para a câmera':'Nourrant holds the guitar in the foreground, looking at the camera',
+ 'Retrato de Nourrant sorrindo para a câmera':'Portrait of Nourrant smiling at the camera','Nourrant em pé na plataforma, com o violão apoiado à frente':'Nourrant standing on the platform, with the guitar resting in front of him',
+ 'Nourrant caminha curvado sobre o violão diante das portas do trem':'Nourrant walks hunched over his guitar in front of the train doors','Nourrant em pé no vão da porta de um trem, com o violão':'Nourrant standing in a train doorway with his guitar',
+ 'Nourrant salta no ar com o violão ao longo da plataforma':'Nourrant leaps into the air with his guitar along the platform','Nourrant refletido nas portas de vidro do trem':'Nourrant reflected in the train’s glass doors',
+ 'Nourrant parado com o violão enquanto um trem passa em movimento ao fundo':'Nourrant standing still with his guitar as a train speeds past behind him',
+ 'Fotografia anterior':'Previous photograph','Próxima fotografia':'Next photograph','Reproduzir':'Play','Pausar':'Pause','Ampliar fotografia':'Enlarge photograph','Ampliar':'Enlarge','Miniaturas das fotografias':'Photo thumbnails',
+ 'Fotografia ampliada':'Enlarged photograph','Anterior':'Previous','Próxima':'Next',
+ 'Convide este artista':'Book this artist','Leve Nourrant para':'Bring Nourrant to','o seu evento.':'your event.',
+ 'Consulte diretamente o artista sobre disponibilidade, repertório e condições de apresentação.':'Ask the artist directly about availability, repertoire and performance terms.',
+ 'Ver repertório':'See repertoire','Seleção musical':'Song selection','por estilo.':'by style.',
+ '233 músicas que o Nourrant toca, separadas por estilo. Toque em um estilo para ver as músicas.':'233 songs Nourrant plays, grouped by style. Tap a style to see the songs.',
+ 'Rock nacional':'Brazilian rock','Pop':'Pop','Forró, xote e baião':'Forró, xote & baião','Samba e pagode':'Samba & pagode','Rock internacional':'International rock','Sertanejo':'Sertanejo (Brazilian country)','Reggae':'Reggae','Rap e R&B':'Rap & R&B','Infantil':'Children’s songs',
+ 'Contato direto, sem intermediação nem comissão da plataforma.':'Direct contact, with no middlemen and no platform commission.',
+ 'Quer ver':'Want to see','mais artistas?':'more artists?','Voltar à vitrine':'Back to the showcase'
+};
+const R=[
+ [/^(\d+) perfis$/,(m,a)=>`${a} profiles`],[/^1 perfil$/,()=>'1 profile'],
+ [/^(\d+) músicas$/,(m,a)=>`${a} songs`],
+ [/^Fotografia (\d+) de (\d+): (.+)$/,(m,a,b,c)=>`Photograph ${a} of ${b}: ${tr(c)}`],
+ [/^Ir para a fotografia (\d+)$/,(m,a)=>`Go to photograph ${a}`],
+ [/^(Plataforma|Presença|Movimento|Cidade) · (\d+) \/ (\d+)$/,(m,a,b,c)=>`${tr(a)} · ${b} / ${c}`]
+];
+const TITLES={
+ 'Palcos Invisíveis | Artistas de São Paulo para o seu evento':'Palcos Invisíveis | São Paulo artists for your event',
+ 'Para artistas | Palcos Invisíveis':'For artists | Palcos Invisíveis',
+ 'Nourrant — voz, violão e pandeirola em São Paulo | Palcos Invisíveis':'Nourrant — vocals, guitar & tambourine in São Paulo | Palcos Invisíveis'
+};
+function tr(s){
+  if(s==null)return s;const t=s.trim();if(!t)return s;
+  let out=Object.prototype.hasOwnProperty.call(D,t)?D[t]:null;
+  if(out==null)for(const [re,f] of R){const m=t.match(re);if(m){const r=f(...m);if(r!=null){out=r;break}}}
+  if(out==null)return s;
+  const lead=s.match(/^\s*/)[0],trail=s.match(/\s*$/)[0];return lead+out+trail;
+}
+
+function trWa(){return null}
+/* WhatsApp em inglês */
+const WAEN={nourrant:'Hello, Nourrant! I saw your profile on the Palcos Invisíveis platform!',projeto:'Hello! I’d like to join the Palcos Invisíveis platform and show my work to the world!'};
+document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('[data-contact]');if(!el)return;
+  let num='';try{num=((el.dataset.contact==='nourrant'?CONFIG.whatsappNourrant:CONFIG.whatsappProjeto)||'').replace(/\D/g,'')}catch(x){}
+  if(!num||!WAEN[el.dataset.contact])return;
+  e.preventDefault();e.stopImmediatePropagation();window.open('https://wa.me/'+num+'?text='+encodeURIComponent(WAEN[el.dataset.contact]),'_blank','noopener');},true);
+/* busca também em inglês */
+const KW={'violao':'guitar','voz':'vocals voice singer','musica ao vivo':'live music','samba':'samba','mpb':'mpb brazilian','percussao':'percussion','saxofone':'saxophone sax','jazz':'jazz','violino':'violin','instrumental':'instrumental','classico':'classical','pop acustico':'acoustic pop','danca':'dance dancer','hip hop':'hip hop','palhaco':'clown','teatro de rua':'street theatre theater','circo':'circus'};
+document.querySelectorAll('.card[data-search]').forEach(c=>{const s=c.dataset.search;const add=Object.keys(KW).filter(k=>s.includes(k)).map(k=>KW[k]).join(' ');if(add)c.dataset.search=s+' '+add});
+/* ---------- Aplicação na página ---------- */
+const ATTRS=['alt','aria-label','title','placeholder','aria-roledescription'];
+function trEl(el){
+  if(el.nodeType!==1)return;
+  for(const a of ATTRS){if(el.hasAttribute(a)){const v=el.getAttribute(a),n=tr(v);if(n!==v)el.setAttribute(a,n)}}
+  if(el.tagName==='A'){const h=el.getAttribute('href')||'';
+    if(h.includes('wa.me/')){try{const u=new URL(h,location.href),t=u.searchParams.get('text');if(t){const n=trWa(t);if(n){u.searchParams.set('text',n);el.setAttribute('href',u.toString())}}}catch(e){}}}
+}
+function walk(root){
+  if(root.nodeType===3){if(root.parentElement&&root.parentElement.closest('.rep-songs'))return;const n=tr(root.nodeValue);if(n!==root.nodeValue)root.nodeValue=n;return}
+  if(root.nodeType!==1)return;
+  if(/^(SCRIPT|STYLE|NOSCRIPT)$/.test(root.tagName)&&root.tagName!=='NOSCRIPT')return;
+  trEl(root);
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n;
+  while(n=w.nextNode()){if(n.nodeType===3){if(n.parentNode&&(/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)||(n.parentElement&&n.parentElement.closest('.rep-songs'))))continue;const v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}else trEl(n)}
+}
+function trTitle(){const n=TITLES[document.title];if(n&&n!==document.title)document.title=n}
+walk(document.body);trTitle();
+const mo=new MutationObserver(list=>{for(const r of list){
+  if(r.type==='childList')r.addedNodes.forEach(walk);
+  else if(r.type==='characterData')walk(r.target);
+  else if(r.type==='attributes')trEl(r.target);
+}});
+mo.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTRS.concat(['href'])});
+const tEl=document.querySelector('title');if(tEl)new MutationObserver(trTitle).observe(tEl,{childList:true,characterData:true,subtree:true});
+})();
+
+</script>
 </body>
 </html>
