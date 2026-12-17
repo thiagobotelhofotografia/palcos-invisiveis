@@ -479,7 +479,7 @@ dialog.modal::backdrop{background:rgba(6,5,4,.74);backdrop-filter:blur(6px)}
 .artist-hero{padding-top:180px;padding-bottom:90px;background:linear-gradient(120deg,#17120e,#0d0c0b)}.artist-hero .display{max-width:900px}.artist-entry{color:var(--gold)!important;font-weight:600!important}
 
 /* Formas de pagamento — Palcos Invisíveis */
-.payment-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.payment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .pay-option{padding:32px 28px;border:1px solid var(--line);border-radius:20px;background:var(--bg-3)}
 .pay-option h3{font-size:clamp(30px,3vw,42px);margin:20px 0 12px}
 .pay-option .pay-amount{font:400 clamp(34px,4vw,54px)/1 var(--serif);color:var(--gold);margin-bottom:22px}
