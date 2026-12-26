@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Palcos Invisíveis | Artistas de São Paulo para o seu evento</title>
-<meta name="description" content="Vitrine digital de artistas independentes de São Paulo — música, dança, teatro e circo. Conheça portfólios com fotos e vídeos e fale direto com o artista para aniversários, casamentos, bares e eventos.">
+<title>Palcos Invisíveis | Artistas de todo o Brasil para o seu evento</title>
+<meta name="description" content="Vitrine digital de artistas independentes de todo o Brasil — música, dança, teatro e circo. Conheça portfólios com fotos e vídeos e fale direto com o artista para aniversários, casamentos, bares e eventos.">
 <meta name="theme-color" content="#0d0c0b">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -24,6 +24,9 @@
 <link rel="preload" as="image" href="assets/img/03-1200.webp" imagesrcset="assets/img/03-800.webp 800w, assets/img/03-1200.webp 1200w, assets/img/03.webp 2000w" imagesizes="100vw" fetchpriority="high">
 <link rel="stylesheet" href="style.css?v=20261112e">
 <style>
+/* O projeto: texto em duas colunas no computador */
+.project-grid.solo{grid-template-columns:1fr}
+@media (min-width:1000px){.project-grid.solo .project-copy{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(30px,5vw,80px)}.project-grid.solo .project-copy .lead{margin-top:0}.project-grid.solo .actions{grid-column:1/-1}}
 /* ===== Destaque "Sou artista" — só na página inicial (celular e tablet) ===== */
 .hdr-artist,.artist-cta{display:none}
 @media (max-width:1279px){
@@ -84,11 +87,10 @@
 <section class="hero" aria-label="Apresentação">
   <div class="hero-photo"><img fetchpriority="high" decoding="sync" src="assets/img/03-1200.webp" srcset="assets/img/03-800.webp 800w, assets/img/03-1200.webp 1200w, assets/img/03.webp 2000w" sizes="100vw" alt="Nourrant toca violão sentado em uma plataforma de metrô de São Paulo"></div>
   <div class="wrap hero-inner">
-    <span class="eyebrow rise d1">São Paulo · Ruas · Estações · Trens</span>
     <h1 aria-label="Todo talento merece um palco."><span class="line"><span>Todo talento</span></span><span class="line"><span>merece um <em>palco.</em></span></span></h1>
     <div class="hero-foot">
       <div>
-        <p class="lead rise d2">Palcos Invisíveis é uma vitrine digital de artistas que fazem da cidade o seu palco. Conheça o trabalho, escolha quem combina com a sua ocasião e fale direto com o artista.</p>
+        <p class="lead rise d2">Palcos Invisíveis é uma vitrine digital de artistas que fazem da rua o seu palco. Conheça o trabalho, escolha quem combina com a sua ocasião e fale direto com o artista.</p>
         <div class="actions rise d3">
           <a class="btn" href="#artistas">Descobrir artistas <svg class="ic"><use href="#i-arrow"/></svg></a>
           <a class="btn ghost" href="#projeto">Entenda o projeto</a>
@@ -112,38 +114,21 @@
 <section class="section paper" id="projeto">
   <div class="wrap">
     <span class="eyebrow reveal">O projeto</span>
-    <h2 class="manifesto reveal" style="margin-top:22px">São Paulo está cheia de artistas incríveis — músicos, dançarinos, atores, palhaços — se apresentando para quem passa. <em>Falta um lugar</em> onde também possam ser encontrados.</h2>
+    <h2 class="manifesto reveal" style="margin-top:22px">O Brasil está cheio de artistas incríveis — músicos, dançarinos, atores, palhaços — se apresentando para quem passa. <em>Falta um lugar</em> onde também possam ser encontrados.</h2>
 
-    <div class="project-grid" style="margin-top:clamp(44px,6vw,80px)">
+    <div class="project-grid solo" style="margin-top:clamp(44px,6vw,80px)">
       <div class="project-copy">
-        <p class="lead reveal">O Palcos Invisíveis é um catálogo para descobrir e entrar em contato com artistas. Começamos pelos talentos que se apresentam nas ruas, estações e transportes da cidade, da música à dança, do teatro ao circo: gente que milhares de pessoas veem todos os dias, mas que quase ninguém sabe como chamar para uma festa.</p>
+        <p class="lead reveal">O Palcos Invisíveis é um catálogo para descobrir e entrar em contato com artistas. Começamos pelos talentos que se apresentam nas ruas, praças, estações e transportes do país, da música à dança, do teatro ao circo: gente que milhares de pessoas veem todos os dias, mas que quase ninguém sabe como chamar para uma festa.</p>
         <p class="lead reveal">Cada artista apresenta um perfil profissional, com fotografias, vídeo, biografia, linguagem artística, estilo, repertório ou espetáculo e um botão de WhatsApp. Você explora, escolhe, conversa e combina diretamente com quem vai subir no palco da sua ocasião.</p>
         <div class="actions reveal">
           <a class="btn dark" href="#como">Ver como funciona <svg class="ic"><use href="#i-arrow"/></svg></a>
           
         </div>
       </div>
-
-      <div class="reveal" aria-label="Exemplo de como é a página de um artista">
-        <div class="phone">
-          <div class="phone-notch"></div>
-          <div class="phone-screen">
-            <img loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/img/04-700.webp" data-srcset="assets/img/04-700.webp 700w, assets/img/04-1000.webp 1000w, assets/img/04.webp 1302w" sizes="340px" alt="Nourrant em pé na plataforma, com o violão ao lado">
-            <div class="phone-body">
-              <span class="tag">Artista em destaque</span>
-              <h4>Nourrant</h4>
-              <div class="phone-chips"><span>Voz, violão e pandeirola</span><span>São Paulo</span><span>Música ao vivo</span></div>
-              <div class="phone-rows"><div>Linguagem <b>Voz, violão e pandeirola</b></div><div>Portfólio <b>Disponível</b></div><div>Contato <b>WhatsApp direto</b></div></div>
-              <div class="phone-cta"><svg class="ic" style="font-size:16px"><use href="#i-wa"/></svg> Chamar no WhatsApp</div>
-            </div>
-          </div>
-          <div class="phone-labels" aria-hidden="true"><span class="l1">Fotos profissionais</span><span class="l2">Vídeo de apresentação</span><span class="l3">Contato direto</span></div>
-        </div>
-      </div>
     </div>
 
     <div class="pillars">
-      <div class="pillar reveal"><span class="n">01</span><h3>Visibilidade</h3><p>Encontre talentos da cidade para sua próxima ocasião.</p></div>
+      <div class="pillar reveal"><span class="n">01</span><h3>Visibilidade</h3><p>Encontre talentos de todo o Brasil para sua próxima ocasião.</p></div>
       <div class="pillar reveal" style="--d:.1s"><span class="n">02</span><h3>Material profissional</h3><p>Conheça os artistas por meio de fotografias, vídeos e apresentações.</p></div>
       <div class="pillar reveal" style="--d:.2s"><span class="n">03</span><h3>Contato direto</h3><p>Quem contrata fala com o artista pelo WhatsApp. Sem comissão da plataforma no contato direto.</p></div>
     </div>
@@ -257,11 +242,11 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-top">
-      <div class="foot-brand"><a href="index.html" class="logo">Palcos <i>Invisíveis</i><span class="dot">.</span></a><p>Uma vitrine digital para os artistas que fazem de São Paulo o seu palco.</p></div>
+      <div class="foot-brand"><a href="index.html" class="logo">Palcos <i>Invisíveis</i><span class="dot">.</span></a><p>Uma vitrine digital para os artistas que fazem do Brasil o seu palco.</p></div>
       <div><h5>Explorar</h5><ul><li><a href="#projeto">O projeto</a></li><li><a href="#como">Como funciona</a></li><li><a href="#artistas">Artistas</a></li><li><a href="para-artistas.html" class="artist-entry">Sou artista · Quero participar</a></li></ul></div>
       <div><h5>Perfis</h5><ul><li><a href="nourrant.html">Nourrant</a></li><li><a href="para-artistas.html">Sou artista</a></li></ul></div>
     </div>
-    <div class="foot-bottom"><span>© 2026 Palcos Invisíveis · Protótipo demonstrativo · São Paulo, Brasil</span><span class="foot-insta"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg>Siga a plataforma: <a href="https://www.instagram.com/palcosinvisiveis/" target="_blank" rel="noopener noreferrer">@palcosinvisiveis</a></span><span>Fotografia: <a href="https://www.instagram.com/thiagobotelhofotografia/" target="_blank" rel="noopener noreferrer">Thiago Botelho · @thiagobotelhofotografia</a></span></div>
+    <div class="foot-bottom"><span>© 2026 Palcos Invisíveis · Brasil</span><span class="foot-insta"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg>Siga a plataforma: <a href="https://www.instagram.com/palcosinvisiveis/" target="_blank" rel="noopener noreferrer">@palcosinvisiveis</a></span><span>Fotografia: <a href="https://www.instagram.com/thiagobotelhofotografia/" target="_blank" rel="noopener noreferrer">Thiago Botelho · @thiagobotelhofotografia</a></span></div>
   </div>
 </footer>
 
@@ -318,8 +303,8 @@ const D={
  'Pular para o conteúdo':'Skip to content','Palcos Invisíveis — início':'Palcos Invisíveis — home','Abrir menu':'Open menu','Fechar menu':'Close menu','Principal':'Main',
  'O projeto':'The project','Como funciona':'How it works','Artistas':'Artists','Sou artista · Quero participar':'I’m an artist · I want to join','Sou artista':'I’m an artist',
  'Encontrar artista':'Find an artist','Explorar':'Explore','Perfis':'Profiles','Siga a plataforma:':'Follow the platform:','Fotografia:':'Photography:',
- 'Uma vitrine digital para os artistas que fazem de São Paulo o seu palco.':'A digital showcase for the artists who make São Paulo their stage.',
- '© 2026 Palcos Invisíveis · Protótipo demonstrativo · São Paulo, Brasil':'© 2026 Palcos Invisíveis · Demo prototype · São Paulo, Brazil',
+ 'Uma vitrine digital para os artistas que fazem do Brasil o seu palco.':'A digital showcase for the artists who make Brazil their stage.',
+ '© 2026 Palcos Invisíveis · Brasil':'© 2026 Palcos Invisíveis · Brazil',
  '© 2026 Palcos Invisíveis · Protótipo demonstrativo ·':'© 2026 Palcos Invisíveis · Demo prototype ·','Página inicial':'Home page',
  'Fechar':'Close','Em breve':'Coming soon','Entendi':'Got it','Contato em breve':'Contact coming soon','Instagram em breve':'Instagram coming soon',
  'O WhatsApp autorizado de Nourrant ainda não foi cadastrado. Assim que o número for informado, este botão abrirá a conversa diretamente com o artista.':'Nourrant’s authorised WhatsApp number hasn’t been added yet. Once it is, this button will open a chat directly with the artist.',
@@ -327,21 +312,21 @@ const D={
  'O perfil oficial do Instagram de Nourrant ainda não foi informado.':'Nourrant’s official Instagram profile hasn’t been added yet.',
  /* página inicial */
  'Apresentação':'Introduction','Nourrant toca violão sentado em uma plataforma de metrô de São Paulo':'Nourrant plays guitar sitting on a São Paulo metro platform',
- 'São Paulo · Ruas · Estações · Trens':'São Paulo · Streets · Stations · Trains',
+ 'Brasil · Ruas · Praças · Estações':'Brazil · Streets · Squares · Stations',
  'Todo talento merece um palco.':'Every talent deserves a stage.','Todo talento':'Every talent','merece um':'deserves a','palco.':'stage.',
- 'Palcos Invisíveis é uma vitrine digital de artistas que fazem da cidade o seu palco. Conheça o trabalho, escolha quem combina com a sua ocasião e fale direto com o artista.':'Palcos Invisíveis (“Invisible Stages”) is a digital showcase of artists who turn the city into their stage. Discover their work, choose who suits your occasion and talk directly to the artist.',
+ 'Palcos Invisíveis é uma vitrine digital de artistas que fazem da rua o seu palco. Conheça o trabalho, escolha quem combina com a sua ocasião e fale direto com o artista.':'Palcos Invisíveis (“Invisible Stages”) is a digital showcase of artists who turn the street into their stage. Discover their work, choose who suits your occasion and talk directly to the artist.',
  'Descobrir artistas':'Discover artists','Entenda o projeto':'About the project','É artista?':'Are you an artist?',
  'Nourrant · Metrô de São Paulo':'Nourrant · São Paulo Metro','Foto':'Photo',
  'Voz e violão':'Vocals & guitar','Samba':'Samba','Jazz':'Jazz','Dança':'Dance','Teatro de rua':'Street theatre','Palhaços':'Clowns','Saxofone':'Saxophone','Violino':'Violin','MPB':'MPB','Circo':'Circus','Pop acústico':'Acoustic pop','Música ao vivo':'Live music','Aniversários':'Birthdays','Casamentos':'Weddings','Bares':'Bars','Eventos':'Events',
- 'São Paulo está cheia de artistas incríveis — músicos, dançarinos, atores, palhaços — se apresentando para quem passa.':'São Paulo is full of amazing artists — musicians, dancers, actors, clowns — performing for whoever walks by.',
+ 'O Brasil está cheio de artistas incríveis — músicos, dançarinos, atores, palhaços — se apresentando para quem passa.':'Brazil is full of amazing artists — musicians, dancers, actors, clowns — performing for whoever walks by.',
  'Falta um lugar':'What’s missing is a place','onde também possam ser encontrados.':'where they can also be found.',
- 'O Palcos Invisíveis é um catálogo para descobrir e entrar em contato com artistas. Começamos pelos talentos que se apresentam nas ruas, estações e transportes da cidade, da música à dança, do teatro ao circo: gente que milhares de pessoas veem todos os dias, mas que quase ninguém sabe como chamar para uma festa.':'Palcos Invisíveis is a catalogue for discovering and contacting artists. We start with the talents who perform on the city’s streets, stations and public transport, from music to dance, from theatre to circus: people thousands see every day, yet almost nobody knows how to book for a party.',
+ 'O Palcos Invisíveis é um catálogo para descobrir e entrar em contato com artistas. Começamos pelos talentos que se apresentam nas ruas, praças, estações e transportes do país, da música à dança, do teatro ao circo: gente que milhares de pessoas veem todos os dias, mas que quase ninguém sabe como chamar para uma festa.':'Palcos Invisíveis is a catalogue for discovering and contacting artists. We start with the talents who perform on the country’s streets, squares, stations and public transport, from music to dance, from theatre to circus: people thousands see every day, yet almost nobody knows how to book for a party.',
  'Cada artista apresenta um perfil profissional, com fotografias, vídeo, biografia, linguagem artística, estilo, repertório ou espetáculo e um botão de WhatsApp. Você explora, escolhe, conversa e combina diretamente com quem vai subir no palco da sua ocasião.':'Each artist has a professional profile with photos, video, biography, art form, style, repertoire or show, and a WhatsApp button. You browse, choose, chat and agree everything directly with the person who will take the stage at your occasion.',
  'Ver como funciona':'See how it works','Exemplo de como é a página de um artista':'Example of an artist’s page',
  'Nourrant em pé na plataforma, com o violão ao lado':'Nourrant standing on the platform, with the guitar beside him',
  'Artista em destaque':'Featured artist','Voz, violão e pandeirola':'Vocals, guitar & tambourine','Linguagem':'Art form','Portfólio':'Portfolio','Disponível':'Available','Contato':'Contact','WhatsApp direto':'Direct WhatsApp','Chamar no WhatsApp':'Message on WhatsApp',
  'Fotos profissionais':'Professional photos','Vídeo de apresentação':'Showreel video','Contato direto':'Direct contact',
- 'Visibilidade':'Visibility','Encontre talentos da cidade para sua próxima ocasião.':'Find the city’s talent for your next occasion.',
+ 'Visibilidade':'Visibility','Encontre talentos de todo o Brasil para sua próxima ocasião.':'Find talent from all over Brazil for your next occasion.',
  'Material profissional':'Professional material','Conheça os artistas por meio de fotografias, vídeos e apresentações.':'Get to know the artists through photos, videos and performances.',
  'Quem contrata fala com o artista pelo WhatsApp. Sem comissão da plataforma no contato direto.':'Whoever books talks to the artist on WhatsApp. No platform commission on direct contact.',
  'Para quem contrata':'For those who book','Do palco da rua':'From the street stage','ao seu evento.':'to your event.',
@@ -377,7 +362,7 @@ const D={
  'Renovação, se quiser':'Renewal, if you want',
  'A renovação não é obrigatória. Para continuar no site, você renova o portfólio com um novo ensaio e ganha mais 6 meses no ar. Se não renovar, sua página sai do site.':'Renewal is optional. To stay on the site, you renew your portfolio with a new shoot and get another 6 months online. If you don’t renew, your page is taken down.',
  'A ideia':'The idea','Você já é visto todos os dias. Falta ser':'People already see you every day. Now it’s time to be','encontrado.':'found.',
- 'Milhares de pessoas passam, aplaudem e filmam seu trabalho nas ruas, estações e trens de São Paulo. Quase nenhuma sabe como chamar você para um aniversário, um casamento, um bar ou um evento.':'Thousands of people walk past, applaud and film your work on São Paulo’s streets, stations and trains. Almost none of them know how to book you for a birthday, a wedding, a bar or an event.',
+ 'Milhares de pessoas passam, aplaudem e filmam seu trabalho nas ruas, praças, estações e trens do Brasil. Quase nenhuma sabe como chamar você para um aniversário, um casamento, um bar ou um evento.':'Thousands of people walk past, applaud and film your work on Brazil’s streets, squares, stations and trains. Almost none of them know how to book you for a birthday, a wedding, a bar or an event.',
  'O Palcos Invisíveis é a vitrine que resolve isso: uma página profissional com suas melhores fotos e vídeos, biografia, estilo e repertório, e um botão de WhatsApp para quem quer contratar falar direto com você.':'Palcos Invisíveis is the showcase that solves this: a professional page with your best photos and videos, biography, style and repertoire, and a WhatsApp button so people who want to book you can talk to you directly.',
  'Ver um perfil completo':'See a full profile','Exemplo de perfil de artista':'Example of an artist profile','Repertório':'Repertoire','A confirmar':'To be confirmed',
  'Tudo para':'Everything you need','ser visto':'to be seen','e ser chamado.':'and booked.',
@@ -478,7 +463,7 @@ const R=[
  [/^(Plataforma|Presença|Movimento|Cidade) · (\d+) \/ (\d+)$/,(m,a,b,c)=>`${tr(a)} · ${b} / ${c}`]
 ];
 const TITLES={
- 'Palcos Invisíveis | Artistas de São Paulo para o seu evento':'Palcos Invisíveis | São Paulo artists for your event',
+ 'Palcos Invisíveis | Artistas de todo o Brasil para o seu evento':'Palcos Invisíveis | Artists from all over Brazil for your event',
  'Para artistas | Palcos Invisíveis':'For artists | Palcos Invisíveis',
  'Nourrant — voz, violão e pandeirola em São Paulo | Palcos Invisíveis':'Nourrant — vocals, guitar & tambourine in São Paulo | Palcos Invisíveis'
 };
