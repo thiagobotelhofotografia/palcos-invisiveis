@@ -24,17 +24,30 @@
 <link rel="preload" as="image" href="assets/img/03-1200.webp" imagesrcset="assets/img/03-800.webp 800w, assets/img/03-1200.webp 1200w, assets/img/03.webp 2000w" imagesizes="100vw" fetchpriority="high">
 <link rel="stylesheet" href="style.css?v=20261112e">
 <style>
-/* Busca: seleção de cidade */
-.busca{display:flex;gap:10px;flex:1 1 100%}
-.busca .search{min-width:0;flex:1 1 380px;max-width:520px}
-.cidade{position:relative;flex:0 0 210px}
-.cidade select{width:100%;height:46px;border-radius:99px;border:1px solid var(--line);background-color:#1a1815;color:var(--ink);padding:0 38px 0 44px;font:500 14px var(--sans);cursor:pointer;appearance:none;-webkit-appearance:none;text-overflow:ellipsis;transition:border-color .25s}
-.cidade select:hover,.cidade select:focus-visible{border-color:var(--gold);outline:none}
-.cidade select.ativa{border-color:var(--gold);color:var(--gold)}
-.cidade option{background:#1a1815;color:#f2ece1}
-.cidade .ic{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:17px;color:var(--gold);pointer-events:none}
-.cidade:after{content:"";position:absolute;right:18px;top:50%;width:7px;height:7px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
-@media (max-width:760px){.busca{flex:1 1 auto;flex-direction:column}.busca .search{flex:1 1 auto;max-width:none}.cidade{flex:1 1 auto}.cidade select,.busca .search input{font-size:16px}}
+/* Destaques: fotos de todos os artistas misturadas */
+.mosaico{grid-template-rows:repeat(5,1fr);grid-template-columns:1fr 1fr}
+.mosaico .c1{grid-area:1/1/4/2}.mosaico .c2{grid-area:1/2/3/3}.mosaico .c3{grid-area:3/2/6/3}.mosaico .c4{grid-area:4/1/6/2}
+.mosaico .quem{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(transparent,rgba(13,12,11,.8));font:600 12px/1.2 var(--sans);letter-spacing:.04em;color:#f2ece1}
+.mista .featured-copy h3{font-size:clamp(40px,5vw,72px);line-height:1.06;margin:0}
+/* Busca em funil: cidade > tipo de artista > instrumento ou estilo */
+.finder{flex-direction:column;align-items:stretch;gap:16px}
+.funil{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.etapa[hidden],.limpar[hidden]{display:none}
+.etapa{animation:etapa .45s var(--ease) both}
+@keyframes etapa{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.etapa{animation:none}}
+.passo{display:block;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 10px 4px}
+.caixa{position:relative;display:block}
+.caixa select{width:100%;height:50px;border-radius:99px;border:1px solid var(--line);background-color:#1a1815;color:var(--ink);padding:0 40px 0 46px;font:500 15px var(--sans);cursor:pointer;appearance:none;-webkit-appearance:none;text-overflow:ellipsis;transition:border-color .25s}
+.caixa select:hover,.caixa select:focus-visible{border-color:var(--gold);outline:none}
+.caixa select.ativa{border-color:var(--gold);color:var(--gold)}
+.caixa option,.caixa optgroup{background:#1a1815;color:#f2ece1}
+.caixa .ic{position:absolute;left:17px;top:50%;transform:translateY(-50%);font-size:17px;color:var(--gold);pointer-events:none}
+.caixa:after{content:"";position:absolute;right:19px;top:50%;width:7px;height:7px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.busca{display:flex;gap:14px;align-items:center}
+.busca .search{flex:1 1 auto;min-width:0}
+.limpar{background:none;border:0;color:var(--gold);font:600 13px var(--sans);text-decoration:underline;text-underline-offset:5px;cursor:pointer;padding:12px 4px;white-space:nowrap}
+@media (max-width:860px){.funil{grid-template-columns:1fr}.busca{flex-direction:column;align-items:stretch}.limpar{align-self:center}.caixa select,.busca .search input{font-size:16px}}
 /* O projeto: texto em duas colunas no computador */
 .project-grid.solo{grid-template-columns:1fr}
 @media (min-width:1000px){.project-grid.solo .project-copy{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(30px,5vw,80px)}.project-grid.solo .project-copy .lead{margin-top:0}.project-grid.solo .actions{grid-column:1/-1}}
@@ -171,81 +184,71 @@
   <div class="wrap">
     <div class="sec-head">
       <div><span class="eyebrow reveal">Artistas</span><h2 class="h2 reveal">Conheça quem <em>já está no palco.</em></h2></div>
-      <p class="lead reveal">Cada perfil reúne fotografias, vídeo e um contato direto. Comece pelo artista em destaque ou explore por estilo.</p>
+      <p class="lead reveal">Cada perfil reúne fotografias, vídeo e um contato direto.</p>
     </div>
 
-    <article class="featured">
-      <div class="collage reveal">
-        <a class="c1" href="nourrant.html" aria-label="Ver perfil de Nourrant"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/img/17.webp" alt="Nourrant com o violão em primeiro plano" loading="lazy"></a>
-        <a class="c2" href="nourrant.html" tabindex="-1" aria-hidden="true"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/img/03.webp" alt="" loading="lazy"></a>
-        <a class="c3" href="nourrant.html" tabindex="-1" aria-hidden="true"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/img/15.webp" alt="" loading="lazy"></a>
+    <article class="featured mista">
+      <div class="collage mosaico reveal">
+        <a class="c1" href="nourrant.html" aria-label="Ver perfil de Nourrant"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/img/17.webp" alt="Nourrant com o violão em primeiro plano" loading="lazy" style="object-position:center 30%"><span class="quem">Nourrant</span></a>
+        <a class="c2" href="antonio-leitao.html" aria-label="Ver perfil de Antônio Leitão"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/img/al-02.webp" alt="Antônio Leitão toca sanfona" loading="lazy" style="object-position:82% 30%"><span class="quem">Antônio Leitão</span></a>
+        <a class="c3" href="antonio-leitao.html" aria-label="Ver perfil de Antônio Leitão"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/img/al-03.webp" alt="Retrato de Antônio Leitão tocando violão" loading="lazy" style="object-position:42% 30%"><span class="quem">Antônio Leitão</span></a>
+        <a class="c4" href="nourrant.html" aria-label="Ver perfil de Nourrant"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/img/15.webp" alt="Nourrant em um salto na plataforma" loading="lazy" style="object-position:center 50%"><span class="quem">Nourrant</span></a>
       </div>
       <div class="featured-copy reveal">
-        <span class="eyebrow">Artista em destaque</span>
-        <h3>Nourrant<em>.</em></h3>
-        <p class="lead">Entre plataformas, trilhos e acordes, a música encontra espaço no cotidiano da cidade. Um artista que ocupa São Paulo com voz, violão, pandeirola, presença e movimento.</p>
-        <div class="facts"><span class="fact">Voz, violão e pandeirola</span><span class="fact">São Paulo</span><span class="fact">Música ao vivo</span><span class="fact">10 fotografias</span><span class="fact">Vídeo</span></div>
-        <div class="actions">
-          <a class="btn" href="nourrant.html">Ver perfil completo <svg class="ic"><use href="#i-arrow"/></svg></a>
-          <a class="btn ghost" href="#" data-contact="nourrant"><svg class="ic"><use href="#i-wa"/></svg> Chamar Nourrant</a>
-        </div>
+        <h3>Busque por cidade e estilo. <em>Veja o repertório de cada artista.</em></h3>
       </div>
     </article>
 
     <div class="finder reveal">
-      <div class="filters" role="group" aria-label="Filtrar por estilo">
-        <button class="filter active" type="button" data-filter="todos">Todos</button>
-        <button class="filter" type="button" data-filter="voz">Voz e violão</button>
-        <button class="filter" type="button" data-filter="samba">Samba</button>
-        <button class="filter" type="button" data-filter="jazz">Jazz</button>
-        <button class="filter" type="button" data-filter="instrumental">Instrumental</button>
-        <button class="filter" type="button" data-filter="danca">Dança</button>
-        <button class="filter" type="button" data-filter="teatro">Teatro e circo</button>
+      <div class="funil" role="group" aria-label="Busca em etapas">
+        <label class="etapa"><span class="passo">1 · Cidade</span><span class="caixa"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><select id="cidade"><option value="">Escolha a cidade</option></select></span></label>
+        <label class="etapa" hidden><span class="passo">2 · Tipo de artista</span><span class="caixa"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.4c2.2.8 3.5 2.8 3.5 5.6"/></svg><select id="tipo"></select></span></label>
+        <label class="etapa" hidden><span class="passo">3 · Instrumento ou estilo</span><span class="caixa"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v12.5"/><circle cx="6.2" cy="18" r="2.8"/><circle cx="17.2" cy="15.5" r="2.8"/></svg><select id="estilo"></select></span></label>
       </div>
       <div class="busca">
-        <label class="cidade"><span class="sr">Filtrar por cidade</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><select id="cidade"><option value="">Todas as cidades</option></select></label>
-        <label class="search"><span class="sr">Buscar artista, linguagem ou estilo</span><svg class="ic"><use href="#i-search"/></svg><input type="search" id="q" placeholder="Nome, linguagem ou estilo" autocomplete="off"></label>
+        <label class="search"><span class="sr">Buscar artista, linguagem ou estilo</span><svg class="ic"><use href="#i-search"/></svg><input type="search" id="q" placeholder="Ou escreva: nome ou estilo" autocomplete="off"></label>
+        <button class="limpar" id="limpar" type="button" hidden>Limpar busca</button>
       </div>
     </div>
     <p class="count" id="count" aria-live="polite">8 perfis</p>
 
     <div class="cards">
-      <a class="card" href="nourrant.html" data-cat="voz" data-cidades="São Paulo" data-search="nourrant violao voz e violao voz musica ao vivo sao paulo">
+      <a class="card" href="nourrant.html" data-cidades="São Paulo" data-tipos="Músicos e cantores" data-instrumentos="Voz|Violão|Pandeirola" data-estilos="Rock nacional|MPB|Pop|Forró, xote e baião|Samba e pagode|Rock internacional|Sertanejo|Reggae|Rap e R&amp;B|Infantil" data-search="nourrant violao voz e violao voz musica ao vivo sao paulo">
         <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/img/06.webp" alt="Retrato de Nourrant sorrindo" loading="lazy" style="object-position:50% 25%">
         <span class="badge real">Perfil real</span>
         <div class="card-in"><h3>Nourrant</h3><p class="meta">Voz e violão · São Paulo</p><div class="tags"><span>Voz e violão</span></div><span class="go">Conhecer o artista <svg class="ic"><use href="#i-arrow"/></svg></span></div>
       </a>
-      <a class="card" href="antonio-leitao.html" data-cat="teatro" data-cidades="Indaiatuba|São Paulo" data-search="antonio leitao vagamundo historias tradicionais professor educacao educativo cultura popular regional regionalidade nordeste infantil criancas escola contador de historias contacao teatro de bonecos fantoches mamulengo sanfona violao indaiatuba sao paulo">
+      <a class="card" href="antonio-leitao.html" data-cidades="Indaiatuba|São Paulo" data-tipos="Contadores de histórias|Teatro de bonecos|Músicos e cantores" data-instrumentos="Voz|Sanfona|Violão" data-search="antonio leitao vagamundo historias tradicionais professor educacao educativo cultura popular regional regionalidade nordeste infantil criancas escola contador de historias contacao teatro de bonecos fantoches mamulengo sanfona violao indaiatuba sao paulo">
         <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/img/al-01-1200.webp" alt="Antônio Leitão canta e toca violão atrás de uma mesa com bonecos de madeira" loading="lazy" style="object-position:57% 0">
         <span class="badge real">Perfil real</span>
         <div class="card-in"><h3>Antônio Leitão</h3><p class="meta">Teatro de bonecos · Indaiatuba e São Paulo</p><div class="tags"><span>Contação de histórias</span><span>Educação e cultura</span></div><span class="go">Conhecer o artista <svg class="ic"><use href="#i-arrow"/></svg></span></div>
       </a>
-      <div class="card demo" data-cat="samba" data-search="marina costa samba mpb voz percussao exemplo">
+      <div class="card demo" data-tipos="Músicos e cantores" data-instrumentos="Voz|Percussão" data-estilos="Samba e pagode|MPB" data-search="marina costa samba mpb voz percussao exemplo">
         <div class="art" style="background:linear-gradient(150deg,#6a3a26,#1d120d 70%)"><b>MC</b><i></i></div>
         <span class="badge">Perfil de exemplo</span>
         <div class="card-in"><h3>Marina Costa</h3><p class="meta">Música</p><div class="tags"><span>Samba</span><span>MPB</span></div><span class="go">Em breve</span></div>
       </div>
-      <div class="card demo" data-cat="jazz" data-search="rafael lima saxofone jazz exemplo">
+      <div class="card demo" data-tipos="Músicos e cantores" data-instrumentos="Saxofone" data-estilos="Jazz" data-search="rafael lima saxofone jazz exemplo">
         <div class="art" style="background:linear-gradient(150deg,#3f3a52,#120f19 70%)"><b>RL</b><i></i></div>
         <span class="badge">Perfil de exemplo</span>
         <div class="card-in"><h3>Rafael Lima</h3><p class="meta">Música</p><div class="tags"><span>Jazz</span><span>Saxofone</span></div><span class="go">Em breve</span></div>
       </div>
-      <div class="card demo" data-cat="instrumental" data-search="bianca alves violino instrumental classico exemplo">
+      <div class="card demo" data-tipos="Músicos e cantores" data-instrumentos="Violino" data-estilos="Instrumental|Clássico" data-search="bianca alves violino instrumental classico exemplo">
         <div class="art" style="background:linear-gradient(150deg,#27473f,#0d1714 70%)"><b>BA</b><i></i></div>
         <span class="badge">Perfil de exemplo</span>
         <div class="card-in"><h3>Bianca Alves</h3><p class="meta">Música</p><div class="tags"><span>Instrumental</span><span>Violino</span></div><span class="go">Em breve</span></div>
       </div>
-      <div class="card demo" data-cat="voz" data-search="daniel pereira pop acustico voz violao exemplo">
+      <div class="card demo" data-tipos="Músicos e cantores" data-instrumentos="Voz|Violão" data-estilos="Pop" data-search="daniel pereira pop acustico voz violao exemplo">
         <div class="art" style="background:linear-gradient(150deg,#5a3341,#170e12 70%)"><b>DP</b><i></i></div>
         <span class="badge">Perfil de exemplo</span>
         <div class="card-in"><h3>Daniel Pereira</h3><p class="meta">Música</p><div class="tags"><span>Pop acústico</span><span>Voz e violão</span></div><span class="go">Em breve</span></div>
       </div>
-      <div class="card demo" data-cat="danca" data-search="lucia ramos danca dança de rua hip hop exemplo">
+      <div class="card demo" data-tipos="Dançarinos" data-estilos="Dança de rua|Hip hop" data-search="lucia ramos danca dança de rua hip hop exemplo">
         <div class="art" style="background:linear-gradient(150deg,#5b4a1f,#171208 70%)"><b>LR</b><i></i></div>
         <span class="badge">Perfil de exemplo</span>
         <div class="card-in"><h3>Lúcia Ramos</h3><p class="meta">Dança</p><div class="tags"><span>Dança de rua</span><span>Hip hop</span></div><span class="go">Em breve</span></div>
       </div>
-      <div class="card demo" data-cat="teatro" data-search="ze pimenta palhaco palhaço teatro de rua circo exemplo">
+      <div class="card demo" data-tipos="Palhaços e circo|Teatro de rua" data-search="ze pimenta palhaco palhaço teatro de rua circo exemplo">
         <div class="art" style="background:linear-gradient(150deg,#6a2b2b,#1a0c0c 70%)"><b>ZP</b><i></i></div>
         <span class="badge">Perfil de exemplo</span>
         <div class="card-in"><h3>Zé Pimenta</h3><p class="meta">Teatro e circo</p><div class="tags"><span>Palhaço</span><span>Teatro de rua</span></div><span class="go">Em breve</span></div>
@@ -271,7 +274,7 @@
 
 <dialog class="modal" id="contact-dialog" aria-labelledby="dlg-title"><div class="modal-in"><button class="x" type="button" data-close aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button><span class="eyebrow" id="dlg-eyebrow">Em breve</span><h3 id="dlg-title"></h3><p id="dlg-text"></p><div class="actions"><button class="btn" type="button" data-close>Entendi</button></div></div></dialog>
 
-<script src="script.js?v=20261226b" defer></script>
+<script src="script.js?v=20261226d" defer></script>
 <script>
 /* Garantia: se o script.js não rodar (ou estiver desatualizado no cache),
    as fotos aparecem mesmo assim. */
@@ -318,7 +321,9 @@ document.documentElement.lang='en';
 
 const NAMES={};const N=t=>t;
 const D={
- 'Filtrar por cidade':'Filter by city','Todas as cidades':'All cities',
+ 'Filtrar por tipo de artista':'Filter by type of artist','Músicos e cantores':'Musicians and singers','Contadores de histórias':'Storytellers','Teatro de bonecos':'Puppet theatre','Dançarinos':'Dancers','Palhaços e circo':'Clowns and circus','Teatro de rua':'Street theatre',
+ 'Busque por cidade e estilo.':'Search by city and style.','Veja o repertório de cada artista.':'See each artist’s repertoire.','Ver perfil de Antônio Leitão':'View Antônio Leitão’s profile','Antônio Leitão toca sanfona':'Antônio Leitão plays the accordion','Retrato de Antônio Leitão tocando violão':'Portrait of Antônio Leitão playing guitar','Indaiatuba e São Paulo':'Indaiatuba and São Paulo','Teatro de bonecos':'Puppet theatre',
+ 'Busca em etapas':'Step-by-step search','1 · Cidade':'1 · City','2 · Tipo de artista':'2 · Type of artist','3 · Instrumento ou estilo':'3 · Instrument or style','Escolha a cidade':'Choose the city','Limpar busca':'Clear search','Ou escreva: nome ou estilo':'Or type: name or style','Todos os instrumentos e estilos':'All instruments and styles','Instrumentos':'Instruments','Estilos':'Styles','Violão':'Guitar','Sanfona':'Accordion','Voz':'Vocals','Pandeirola':'Tambourine','Percussão':'Percussion','Clássico':'Classical','Todas as cidades':'All cities',
  'Teatro de bonecos · Indaiatuba e São Paulo':'Puppet theatre · Indaiatuba and São Paulo','Contação de histórias':'Storytelling','Educação e cultura':'Education & culture','Antônio Leitão canta e toca violão atrás de uma mesa com bonecos de madeira':'Antônio Leitão sings and plays guitar behind a table of wooden puppets',
  /* gerais / cabeçalho / rodapé */
  'Pular para o conteúdo':'Skip to content','Palcos Invisíveis — início':'Palcos Invisíveis — home','Abrir menu':'Open menu','Fechar menu':'Close menu','Principal':'Main',
@@ -358,7 +363,7 @@ const D={
  'Combine':'Agree','Feche os detalhes direto com o artista. Nesse contato, a plataforma não cobra comissão.':'Settle the details directly with the artist. The platform charges no commission on this contact.',
  'Para qualquer ocasião':'For any occasion','Outras ocasiões':'Other occasions',
  'Conheça quem':'Meet those','já está no palco.':'already on stage.',
- 'Cada perfil reúne fotografias, vídeo e um contato direto. Comece pelo artista em destaque ou explore por estilo.':'Each profile brings together photos, video and direct contact. Start with the featured artist or browse by style.',
+ 'Cada perfil reúne fotografias, vídeo e um contato direto.':'Each profile brings together photos, video and direct contact.',
  'Ver perfil de Nourrant':'View Nourrant’s profile','Nourrant com o violão em primeiro plano':'Nourrant with the guitar in the foreground',
  'Entre plataformas, trilhos e acordes, a música encontra espaço no cotidiano da cidade. Um artista que ocupa São Paulo com voz, violão, pandeirola, presença e movimento.':'Between platforms, rails and chords, music finds its place in the city’s daily life. An artist who fills São Paulo with voice, guitar, tambourine, presence and movement.',
  '10 fotografias':'10 photographs','Vídeo':'Video','Ver perfil completo':'View full profile','Chamar Nourrant':'Message Nourrant',
@@ -507,7 +512,7 @@ document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closes
 const KW={'contador de historias':'storyteller storytelling','teatro de bonecos':'puppet theatre theater puppets','sanfona':'accordion','violao':'guitar','voz':'vocals voice singer','musica ao vivo':'live music','samba':'samba','mpb':'mpb brazilian','percussao':'percussion','saxofone':'saxophone sax','jazz':'jazz','violino':'violin','instrumental':'instrumental','classico':'classical','pop acustico':'acoustic pop','danca':'dance dancer','hip hop':'hip hop','palhaco':'clown','teatro de rua':'street theatre theater','circo':'circus'};
 document.querySelectorAll('.card[data-search]').forEach(c=>{const s=c.dataset.search;const add=Object.keys(KW).filter(k=>s.includes(k)).map(k=>KW[k]).join(' ');if(add)c.dataset.search=s+' '+add});
 /* ---------- Aplicação na página ---------- */
-const ATTRS=['alt','aria-label','title','placeholder','aria-roledescription'];
+const ATTRS=['label','alt','aria-label','title','placeholder','aria-roledescription'];
 function trEl(el){
   if(el.nodeType!==1)return;
   for(const a of ATTRS){if(el.hasAttribute(a)){const v=el.getAttribute(a),n=tr(v);if(n!==v)el.setAttribute(a,n)}}

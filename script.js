@@ -68,38 +68,54 @@ const CONFIG = {
   } else reveals.forEach(el => el.classList.add("in"));
 
   /* ---------- busca e filtros de artistas ---------- */
-  const cards = $$(".card[data-cat]");
+  const cards = $$(".card[data-search]");
   if (cards.length) {
     const input = $("#q"), count = $("#count"), empty = $("#empty");
     const norm = s => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
-    let cat = "todos";
-    /* cidades: a lista é montada sozinha a partir do data-cidades de cada cartão
-       (separe várias cidades com | — ex.: data-cidades="Indaiatuba|São Paulo") */
-    const cid = $("#cidade");
-    const cidades = c => (c.dataset.cidades || "").split("|").map(x => x.trim()).filter(Boolean);
-    if (cid) {
-      [...new Set(cards.flatMap(cidades))].sort((a, b) => a.localeCompare(b, "pt-BR")).forEach(n => {
-        const o = document.createElement("option"); o.value = n; o.textContent = n; cid.appendChild(o);
+    /* funil: cidade > tipo de artista > instrumento ou estilo.
+       As opções saem sozinhas de cada cartão: data-cidades, data-tipos, data-instrumentos e
+       data-estilos (separe com | — ex.: data-cidades="Indaiatuba|São Paulo").
+       Cada etapa só mostra o que existe dentro da etapa anterior. */
+    const cid = $("#cidade"), tipo = $("#tipo"), est = $("#estilo"), limpar = $("#limpar");
+    const TUDO = "*";
+    const itens = (c, k) => (c.dataset[k] || "").split("|").map(x => x.trim()).filter(Boolean);
+    const unicos = (lista, k) => [...new Set(lista.flatMap(c => itens(c, k)))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+    const naCidade = c => !cid.value || cid.value === TUDO || itens(c, "cidades").includes(cid.value);
+    const noTipo = c => !tipo.value || itens(c, "tipos").includes(tipo.value);
+    const noEstilo = c => { if (!est.value) return true; const [k, ...v] = est.value.split(":"); return itens(c, k).includes(v.join(":")); };
+    const opcao = (pai, valor, texto) => { const o = document.createElement("option"); o.value = valor; o.textContent = texto; pai.appendChild(o); };
+    const etapa = (sel, ver) => { sel.closest(".etapa").hidden = !ver; };
+    const montar = (sel, monta) => { const antes = sel.value; sel.textContent = ""; monta(); sel.value = antes; if (sel.selectedIndex < 0) sel.selectedIndex = 0; };
+    const funil = () => {
+      const c1 = cards.filter(naCidade);
+      montar(tipo, () => { opcao(tipo, "", "Todos os artistas"); if (cid.value) unicos(c1, "tipos").forEach(t => opcao(tipo, t, t)); });
+      etapa(tipo, !!cid.value);
+      const c2 = c1.filter(noTipo), grupos = [["instrumentos", "Instrumentos"], ["estilos", "Estilos"]].map(([k, n]) => [k, n, unicos(c2, k)]).filter(g => g[2].length);
+      montar(est, () => {
+        opcao(est, "", "Todos os instrumentos e estilos");
+        if (tipo.value) grupos.forEach(([k, n, vs]) => { const g = document.createElement("optgroup"); g.label = n; vs.forEach(v => opcao(g, k + ":" + v, v)); est.appendChild(g); });
       });
-    }
+      etapa(est, !!tipo.value && grupos.length > 0);
+      [cid, tipo, est].forEach(x => x.classList.toggle("ativa", !!x.value));
+    };
     const apply = () => {
       const q = norm(input ? input.value : "");
-      const onde = cid ? cid.value : "";
       let n = 0;
       cards.forEach(c => {
-        const ok = (cat === "todos" || c.dataset.cat === cat) && (!onde || cidades(c).includes(onde)) && (!q || norm(c.dataset.search || c.textContent).includes(q));
+        const ok = naCidade(c) && noTipo(c) && noEstilo(c) && (!q || norm([c.dataset.search, c.dataset.cidades, c.dataset.tipos, c.dataset.instrumentos, c.dataset.estilos, c.textContent].join(" ")).includes(q));
         c.classList.toggle("hidden", !ok);
         if (ok) n++;
       });
       if (count) count.textContent = n === 1 ? "1 perfil" : n + " perfis";
       if (empty) empty.classList.toggle("show", n === 0);
+      if (limpar) limpar.hidden = !(q || cid.value);
     };
-    $$(".filter").forEach(b => b.addEventListener("click", () => {
-      $$(".filter").forEach(x => x.classList.remove("active"));
-      b.classList.add("active"); cat = b.dataset.filter; apply();
-    }));
+    opcao(cid, TUDO, "Todas as cidades");
+    unicos(cards, "cidades").forEach(n => opcao(cid, n, n));
+    [cid, tipo, est].forEach(x => x.addEventListener("change", () => { funil(); apply(); }));
     if (input) input.addEventListener("input", apply);
-    if (cid) { cid.addEventListener("change", () => { cid.classList.toggle("ativa", !!cid.value); apply(); }); if (cid.value) { cid.classList.add("ativa"); apply(); } }
+    if (limpar) limpar.addEventListener("click", () => { if (input) input.value = ""; cid.value = ""; funil(); apply(); cid.focus(); });
+    funil(); apply();
   }
 
   /* ---------- contato (WhatsApp / e-mail / aviso) ---------- */
