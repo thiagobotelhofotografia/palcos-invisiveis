@@ -22,7 +22,14 @@
 <script>document.documentElement.className='js'</script>
 <link rel="preload" as="image" href="assets/img/12-1200.webp" imagesrcset="assets/img/12-800.webp 800w, assets/img/12-1200.webp 1200w, assets/img/12.webp 2000w" imagesizes="100vw" fetchpriority="high">
 <link href="style.css?v=20261112e" rel="stylesheet"/>
-<style>.nota-desloc{font-size:14px;line-height:1.5;color:var(--muted);margin:10px 0 18px}</style>
+<style>.pagar{border-top:1px solid var(--line);max-width:820px}
+.pagar .linha{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:24px 0;border-bottom:1px solid var(--line)}
+.pagar h3{font-size:clamp(24px,2.6vw,34px);line-height:1.1}
+.pagar p{text-align:right;color:var(--muted);font-size:14px}
+.pagar b{font:400 clamp(26px,2.8vw,36px)/1 var(--serif);color:var(--gold);white-space:nowrap}
+.pagar-nota{margin-top:26px;max-width:62ch;color:var(--muted);line-height:1.7}
+@media (max-width:560px){.pagar span{display:block;margin-top:6px}}
+.nota-desloc{font-size:14px;line-height:1.5;color:var(--muted);margin:10px 0 18px}</style>
 </head>
 <body>
 <a class="skip" href="#passos">Pular para o conteúdo</a>
@@ -173,7 +180,15 @@
 </div>
 </div>
 </section>
-<section class="section alt" id="pagamento"><div class="wrap"><div class="sec-head"><div><span class="eyebrow reveal">Pagamento e entrega</span><h2 class="h2 reveal">Duas formas de pagar. <em>Um mesmo portfólio.</em></h2></div></div><div class="payment-grid"><article class="pay-option reveal"><span class="eyebrow">01 · À vista</span><h3>Pix</h3><p class="pay-amount">R$ 300*</p><p>Pagamento integral na contratação ou renovação. Você recebe os arquivos das 10 fotos e do vídeo após a produção e finalização do material.</p></article><article class="pay-option reveal"><span class="eyebrow">02 · Integral</span><h3>Cartão de crédito</h3><p class="pay-amount">R$ 300* <small>+ taxas</small></p><p>Pagamento integral por cartão, com acréscimo das taxas da operadora. Os arquivos são entregues após a produção e finalização do material.</p></article></div><p class="payment-note">Pagando o ensaio, seu portfólio fica ativo no site por 6 meses.</p><p class="nota-desloc">* Ensaios fora de São Paulo: custos de deslocamento à parte.</p></div></section>
+<section class="section alt" id="pagamento"><div class="wrap">
+<div class="sec-head"><div><span class="eyebrow reveal">Pagamento</span><h2 class="h2 reveal">Pix ou <em>cartão.</em></h2></div></div>
+<div class="pagar reveal">
+<div class="linha"><h3>Pix</h3><p><b>R$ 300*</b></p></div>
+<div class="linha"><h3>Cartão de crédito</h3><p><b>R$ 300*</b> <span>+ taxas da operadora</span></p></div>
+</div>
+<p class="pagar-nota reveal">Pagamento integral. Você recebe as fotos e o vídeo depois de finalizados, e seu portfólio fica 6 meses no ar.</p>
+<p class="nota-desloc">* Ensaios fora de São Paulo: custos de deslocamento à parte.</p>
+</div></section>
 <section class="section" id="duvidas">
 <div class="wrap faq-grid">
 <div>
@@ -258,6 +273,7 @@ document.documentElement.lang='en';
 
 const NAMES={};const N=t=>t;
 const D={
+ 'Pagamento integral. Você recebe as fotos e o vídeo depois de finalizados, e seu portfólio fica 6 meses no ar.':'Full payment. You receive the photos and video once they are finished, and your portfolio stays live for 6 months.','Pix ou':'Pix or','cartão.':'card.','+ taxas da operadora':'+ card processing fees','R$ 300*':'R$ 300*',
  'Quanto\u00a0custa':'How much it costs',
  '* Ensaios fora de São Paulo: custos de deslocamento à parte.':'* Shoots outside São Paulo: travel costs charged separately.','valor total por semestre*':'total per six months*',
  'Pagando o ensaio, seu portfólio fica ativo no site por 6 meses.':'Once you pay for the shoot, your portfolio stays live on the site for 6 months.',
