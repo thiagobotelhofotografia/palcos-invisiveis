@@ -24,6 +24,17 @@
 <link rel="preload" as="image" href="assets/img/03-1200.webp" imagesrcset="assets/img/03-800.webp 800w, assets/img/03-1200.webp 1200w, assets/img/03.webp 2000w" imagesizes="100vw" fetchpriority="high">
 <link rel="stylesheet" href="style.css?v=20261112e">
 <style>
+/* Busca: seleção de cidade */
+.busca{display:flex;gap:10px;flex:1 1 100%}
+.busca .search{min-width:0;flex:1 1 380px;max-width:520px}
+.cidade{position:relative;flex:0 0 210px}
+.cidade select{width:100%;height:46px;border-radius:99px;border:1px solid var(--line);background-color:#1a1815;color:var(--ink);padding:0 38px 0 44px;font:500 14px var(--sans);cursor:pointer;appearance:none;-webkit-appearance:none;text-overflow:ellipsis;transition:border-color .25s}
+.cidade select:hover,.cidade select:focus-visible{border-color:var(--gold);outline:none}
+.cidade select.ativa{border-color:var(--gold);color:var(--gold)}
+.cidade option{background:#1a1815;color:#f2ece1}
+.cidade .ic{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:17px;color:var(--gold);pointer-events:none}
+.cidade:after{content:"";position:absolute;right:18px;top:50%;width:7px;height:7px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+@media (max-width:760px){.busca{flex:1 1 auto;flex-direction:column}.busca .search{flex:1 1 auto;max-width:none}.cidade{flex:1 1 auto}.cidade select,.busca .search input{font-size:16px}}
 /* O projeto: texto em duas colunas no computador */
 .project-grid.solo{grid-template-columns:1fr}
 @media (min-width:1000px){.project-grid.solo .project-copy{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(30px,5vw,80px)}.project-grid.solo .project-copy .lead{margin-top:0}.project-grid.solo .actions{grid-column:1/-1}}
@@ -191,15 +202,23 @@
         <button class="filter" type="button" data-filter="danca">Dança</button>
         <button class="filter" type="button" data-filter="teatro">Teatro e circo</button>
       </div>
-      <label class="search"><span class="sr">Buscar artista, linguagem ou estilo</span><svg class="ic"><use href="#i-search"/></svg><input type="search" id="q" placeholder="Nome, linguagem ou estilo" autocomplete="off"></label>
+      <div class="busca">
+        <label class="cidade"><span class="sr">Filtrar por cidade</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><select id="cidade"><option value="">Todas as cidades</option></select></label>
+        <label class="search"><span class="sr">Buscar artista, linguagem ou estilo</span><svg class="ic"><use href="#i-search"/></svg><input type="search" id="q" placeholder="Nome, linguagem ou estilo" autocomplete="off"></label>
+      </div>
     </div>
-    <p class="count" id="count" aria-live="polite">7 perfis</p>
+    <p class="count" id="count" aria-live="polite">8 perfis</p>
 
     <div class="cards">
-      <a class="card" href="nourrant.html" data-cat="voz" data-search="nourrant violao voz e violao voz musica ao vivo sao paulo">
+      <a class="card" href="nourrant.html" data-cat="voz" data-cidades="São Paulo" data-search="nourrant violao voz e violao voz musica ao vivo sao paulo">
         <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/img/06.webp" alt="Retrato de Nourrant sorrindo" loading="lazy" style="object-position:50% 25%">
         <span class="badge real">Perfil real</span>
         <div class="card-in"><h3>Nourrant</h3><p class="meta">Voz e violão · São Paulo</p><div class="tags"><span>Voz e violão</span></div><span class="go">Conhecer o artista <svg class="ic"><use href="#i-arrow"/></svg></span></div>
+      </a>
+      <a class="card" href="antonio-leitao.html" data-cat="teatro" data-cidades="Indaiatuba|São Paulo" data-search="antonio leitao vagamundo historias tradicionais professor educacao educativo cultura popular regional regionalidade nordeste infantil criancas escola contador de historias contacao teatro de bonecos fantoches mamulengo sanfona violao indaiatuba sao paulo">
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/img/al-01-1200.webp" alt="Antônio Leitão canta e toca violão atrás de uma mesa com bonecos de madeira" loading="lazy" style="object-position:57% 0">
+        <span class="badge real">Perfil real</span>
+        <div class="card-in"><h3>Antônio Leitão</h3><p class="meta">Teatro de bonecos · Indaiatuba e São Paulo</p><div class="tags"><span>Contação de histórias</span><span>Educação e cultura</span></div><span class="go">Conhecer o artista <svg class="ic"><use href="#i-arrow"/></svg></span></div>
       </a>
       <div class="card demo" data-cat="samba" data-search="marina costa samba mpb voz percussao exemplo">
         <div class="art" style="background:linear-gradient(150deg,#6a3a26,#1d120d 70%)"><b>MC</b><i></i></div>
@@ -232,8 +251,8 @@
         <div class="card-in"><h3>Zé Pimenta</h3><p class="meta">Teatro e circo</p><div class="tags"><span>Palhaço</span><span>Teatro de rua</span></div><span class="go">Em breve</span></div>
       </div>
     </div>
-    <div class="empty" id="empty"><h3>Nenhum artista encontrado.</h3><p>Tente outro nome, instrumento ou estilo.</p></div>
-    <p class="demo-note">Protótipo demonstrativo: apenas o perfil de Nourrant usa fotografias reais. Os outros seis perfis são exemplos fictícios e serão substituídos pelos artistas da turma piloto.</p>
+    <div class="empty" id="empty"><h3>Nenhum artista encontrado.</h3><p>Tente outra cidade, nome, instrumento ou estilo.</p></div>
+    <p class="demo-note">Protótipo demonstrativo: os perfis de Nourrant e Antônio Leitão são reais. Os outros seis perfis são exemplos fictícios e serão substituídos pelos artistas da turma piloto.</p>
   </div>
 </section>
 
@@ -244,7 +263,7 @@
     <div class="foot-top">
       <div class="foot-brand"><a href="index.html" class="logo">Palcos <i>Invisíveis</i><span class="dot">.</span></a><p>Uma vitrine digital para os artistas que fazem do Brasil o seu palco.</p></div>
       <div><h5>Explorar</h5><ul><li><a href="#projeto">O projeto</a></li><li><a href="#como">Como funciona</a></li><li><a href="#artistas">Artistas</a></li><li><a href="para-artistas.html" class="artist-entry">Sou artista · Quero participar</a></li></ul></div>
-      <div><h5>Perfis</h5><ul><li><a href="nourrant.html">Nourrant</a></li><li><a href="para-artistas.html">Sou artista</a></li></ul></div>
+      <div><h5>Perfis</h5><ul><li><a href="nourrant.html">Nourrant</a></li><li><a href="antonio-leitao.html">Antônio Leitão</a></li><li><a href="para-artistas.html">Sou artista</a></li></ul></div>
     </div>
     <div class="foot-bottom"><span>© 2026 Palcos Invisíveis · Brasil</span><span class="foot-insta"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg>Siga a plataforma: <a href="https://www.instagram.com/palcosinvisiveis/" target="_blank" rel="noopener noreferrer">@palcosinvisiveis</a></span><span>Fotografia: <a href="https://www.instagram.com/thiagobotelhofotografia/" target="_blank" rel="noopener noreferrer">Thiago Botelho · @thiagobotelhofotografia</a></span></div>
   </div>
@@ -252,7 +271,7 @@
 
 <dialog class="modal" id="contact-dialog" aria-labelledby="dlg-title"><div class="modal-in"><button class="x" type="button" data-close aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button><span class="eyebrow" id="dlg-eyebrow">Em breve</span><h3 id="dlg-title"></h3><p id="dlg-text"></p><div class="actions"><button class="btn" type="button" data-close>Entendi</button></div></div></dialog>
 
-<script src="script.js?v=20261112e" defer></script>
+<script src="script.js?v=20261226b" defer></script>
 <script>
 /* Garantia: se o script.js não rodar (ou estiver desatualizado no cache),
    as fotos aparecem mesmo assim. */
@@ -299,6 +318,8 @@ document.documentElement.lang='en';
 
 const NAMES={};const N=t=>t;
 const D={
+ 'Filtrar por cidade':'Filter by city','Todas as cidades':'All cities',
+ 'Teatro de bonecos · Indaiatuba e São Paulo':'Puppet theatre · Indaiatuba and São Paulo','Contação de histórias':'Storytelling','Educação e cultura':'Education & culture','Antônio Leitão canta e toca violão atrás de uma mesa com bonecos de madeira':'Antônio Leitão sings and plays guitar behind a table of wooden puppets',
  /* gerais / cabeçalho / rodapé */
  'Pular para o conteúdo':'Skip to content','Palcos Invisíveis — início':'Palcos Invisíveis — home','Abrir menu':'Open menu','Fechar menu':'Close menu','Principal':'Main',
  'O projeto':'The project','Como funciona':'How it works','Artistas':'Artists','Sou artista · Quero participar':'I’m an artist · I want to join','Sou artista':'I’m an artist',
@@ -345,8 +366,8 @@ const D={
  'Buscar artista, linguagem ou estilo':'Search for an artist, art form or style','Nome, linguagem ou estilo':'Name, art form or style',
  'Retrato de Nourrant sorrindo':'Portrait of Nourrant smiling','Perfil real':'Real profile','Perfil de exemplo':'Sample profile',
  'Voz e violão · São Paulo':'Vocals & guitar · São Paulo','Conhecer o artista':'Meet the artist','Música':'Music','Hip hop':'Hip hop','Dança de rua':'Street dance','Palhaço':'Clown',
- 'Nenhum artista encontrado.':'No artists found.','Tente outro nome, instrumento ou estilo.':'Try another name, instrument or style.',
- 'Protótipo demonstrativo: apenas o perfil de Nourrant usa fotografias reais. Os outros seis perfis são exemplos fictícios e serão substituídos pelos artistas da turma piloto.':'Demo prototype: only Nourrant’s profile uses real photographs. The other six profiles are fictional examples and will be replaced by artists from the pilot group.',
+ 'Nenhum artista encontrado.':'No artists found.','Tente outra cidade, nome, instrumento ou estilo.':'Try another city, name, instrument or style.',
+ 'Protótipo demonstrativo: os perfis de Nourrant e Antônio Leitão são reais. Os outros seis perfis são exemplos fictícios e serão substituídos pelos artistas da turma piloto.':'Demo prototype: the profiles of Nourrant and Antônio Leitão are real. The other six profiles are fictional examples and will be replaced by artists from the pilot group.',
  /* para artistas */
  'Apresentação para artistas':'Introduction for artists','Artista em movimento tocando violão diante das portas de um trem':'Artist in motion playing guitar in front of train doors',
  'O que você recebe':'What you get','Valores':'Pricing','Pagamento':'Payment','Dúvidas':'FAQ','Quero contratar um artista':'I want to book an artist','Quero participar':'I want to join',
@@ -483,7 +504,7 @@ document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closes
   if(!num||!WAEN[el.dataset.contact])return;
   e.preventDefault();e.stopImmediatePropagation();window.open('https://wa.me/'+num+'?text='+encodeURIComponent(WAEN[el.dataset.contact]),'_blank','noopener');},true);
 /* busca também em inglês */
-const KW={'violao':'guitar','voz':'vocals voice singer','musica ao vivo':'live music','samba':'samba','mpb':'mpb brazilian','percussao':'percussion','saxofone':'saxophone sax','jazz':'jazz','violino':'violin','instrumental':'instrumental','classico':'classical','pop acustico':'acoustic pop','danca':'dance dancer','hip hop':'hip hop','palhaco':'clown','teatro de rua':'street theatre theater','circo':'circus'};
+const KW={'contador de historias':'storyteller storytelling','teatro de bonecos':'puppet theatre theater puppets','sanfona':'accordion','violao':'guitar','voz':'vocals voice singer','musica ao vivo':'live music','samba':'samba','mpb':'mpb brazilian','percussao':'percussion','saxofone':'saxophone sax','jazz':'jazz','violino':'violin','instrumental':'instrumental','classico':'classical','pop acustico':'acoustic pop','danca':'dance dancer','hip hop':'hip hop','palhaco':'clown','teatro de rua':'street theatre theater','circo':'circus'};
 document.querySelectorAll('.card[data-search]').forEach(c=>{const s=c.dataset.search;const add=Object.keys(KW).filter(k=>s.includes(k)).map(k=>KW[k]).join(' ');if(add)c.dataset.search=s+' '+add});
 /* ---------- Aplicação na página ---------- */
 const ATTRS=['alt','aria-label','title','placeholder','aria-roledescription'];

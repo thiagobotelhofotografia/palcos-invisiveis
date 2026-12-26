@@ -6,6 +6,7 @@
 const CONFIG = {
   instagramNourrant: "nourrant_", // usuário do Instagram, sem @ (ex.: "nomeartistico")
   whatsappNourrant: "5511954318164",   // WhatsApp autorizado do Nourrant
+  whatsappAntonio:  "5519998051399",   // WhatsApp autorizado de Antônio Leitão (VagaMundo)
   whatsappProjeto:  "5586988862416",   // WhatsApp do projeto (inscrição de artistas e dúvidas)
   emailProjeto:     ""    // opcional: e-mail do projeto (usado se não houver WhatsApp)
 };
@@ -72,11 +73,21 @@ const CONFIG = {
     const input = $("#q"), count = $("#count"), empty = $("#empty");
     const norm = s => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
     let cat = "todos";
+    /* cidades: a lista é montada sozinha a partir do data-cidades de cada cartão
+       (separe várias cidades com | — ex.: data-cidades="Indaiatuba|São Paulo") */
+    const cid = $("#cidade");
+    const cidades = c => (c.dataset.cidades || "").split("|").map(x => x.trim()).filter(Boolean);
+    if (cid) {
+      [...new Set(cards.flatMap(cidades))].sort((a, b) => a.localeCompare(b, "pt-BR")).forEach(n => {
+        const o = document.createElement("option"); o.value = n; o.textContent = n; cid.appendChild(o);
+      });
+    }
     const apply = () => {
       const q = norm(input ? input.value : "");
+      const onde = cid ? cid.value : "";
       let n = 0;
       cards.forEach(c => {
-        const ok = (cat === "todos" || c.dataset.cat === cat) && (!q || norm(c.dataset.search || c.textContent).includes(q));
+        const ok = (cat === "todos" || c.dataset.cat === cat) && (!onde || cidades(c).includes(onde)) && (!q || norm(c.dataset.search || c.textContent).includes(q));
         c.classList.toggle("hidden", !ok);
         if (ok) n++;
       });
@@ -88,6 +99,7 @@ const CONFIG = {
       b.classList.add("active"); cat = b.dataset.filter; apply();
     }));
     if (input) input.addEventListener("input", apply);
+    if (cid) { cid.addEventListener("change", () => { cid.classList.toggle("ativa", !!cid.value); apply(); }); if (cid.value) { cid.classList.add("ativa"); apply(); } }
   }
 
   /* ---------- contato (WhatsApp / e-mail / aviso) ---------- */
@@ -96,6 +108,9 @@ const CONFIG = {
     nourrant: { name: "Nourrant", wa: () => CONFIG.whatsappNourrant,
       text: "Olá, Nourrant! Vi seu perfil na plataforma Palcos Invisíveis!",
       soon: "O WhatsApp autorizado de Nourrant ainda não foi cadastrado. Assim que o número for informado, este botão abrirá a conversa diretamente com o artista." },
+    antonio: { name: "Antônio Leitão", wa: () => CONFIG.whatsappAntonio,
+      text: "Olá, Antônio! Vi seu perfil na plataforma Palcos Invisíveis!",
+      soon: "O WhatsApp de Antônio Leitão ainda não foi cadastrado." },
     projeto: { name: "o projeto", wa: () => CONFIG.whatsappProjeto,
       text: "Olá! quero fazer parte da plataforma Palcos Invisíveis e mostrar meu trabalho para o mundo!",
       soon: "O canal de inscrição de artistas ainda não foi configurado. Em breve, este botão abrirá uma conversa direta com a equipe do projeto." }
