@@ -169,7 +169,7 @@ const CONFIG = {
     poster.addEventListener("click", () => {
       const f = document.createElement("iframe");
       f.src = "https://www.youtube-nocookie.com/embed/" + vbox.dataset.yt + "?autoplay=1&rel=0";
-      f.title = "Vídeo de Nourrant";
+      f.title = vbox.dataset.titulo || "Vídeo de Nourrant";
       f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
       f.referrerPolicy = "strict-origin-when-cross-origin"; f.allowFullscreen = true;
       vbox.appendChild(f); poster.remove();

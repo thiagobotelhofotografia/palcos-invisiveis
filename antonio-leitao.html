@@ -30,6 +30,7 @@
 .show img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:18px;display:block}
 .show h3{font-size:clamp(30px,3.2vw,46px);line-height:1.05;margin:22px 0 10px}
 .show p{color:var(--muted);line-height:1.7;max-width:52ch}
+.repertorio-panel{margin-left:auto;margin-right:auto}.rep-lista{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.17)}.rep-lista li{padding:18px 4px;border-bottom:1px solid rgba(255,255,255,.17);color:#f7f1e8;font-weight:600;font-size:19px}
 .show .credito{font-size:14px;margin-top:10px;color:var(--gold)}
 @media (max-width:860px){.shows{grid-template-columns:1fr;gap:44px}.p-hero .hero-photo img{object-position:57% 0}}
 </style>
@@ -63,6 +64,7 @@
 <nav aria-label="Principal" class="nav" id="nav">
 <a href="index.html#artistas">Todos os artistas</a><a class="artist-entry" href="para-artistas.html">Sou artista</a>
 <a href="#sobre">Sobre</a>
+<a href="#video">Vídeo</a>
 <a href="#espetaculos">Espetáculos</a>
 <a href="#fotos">Fotos</a>
 <a class="btn sm" data-contact="antonio" href="#"><svg class="ic"><use href="#i-wa"></use></svg> Chamar Antônio</a>
@@ -112,8 +114,25 @@
 </div>
 </div>
 </section>
+<!-- ================= VÍDEO ================= -->
+<section class="section alt" id="video">
+<div class="wrap">
+<div class="sec-head">
+<div><span class="eyebrow reveal">Assista</span><h2 class="h2 reveal">Antônio Leitão <em>em cena.</em></h2></div>
+<p class="lead reveal">Fotografias mostram presença; o vídeo mostra a história acontecendo.</p>
+</div>
+<div class="video reveal" data-yt="sP_DELOkjUY" data-titulo="Vídeo de Antônio Leitão" id="video-box">
+<button aria-label="Reproduzir vídeo de Antônio Leitão" class="video-poster" type="button">
+<img alt="" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/img/al-01.webp" style="object-position:50% 20%"/>
+<span class="play"><svg class="ic fill"><use href="#i-play"></use></svg></span>
+<span class="vlabel"><small>Vídeo de apresentação</small>Assistir agora</span>
+</button>
+</div>
+<p class="small video-note">Se o vídeo não carregar, <a href="https://youtu.be/sP_DELOkjUY" rel="noopener" target="_blank">assista direto no YouTube</a>.</p>
+</div>
+</section>
 <!-- ================= ESPETÁCULOS ================= -->
-<section class="section alt" id="espetaculos">
+<section class="section" id="espetaculos">
 <div class="wrap">
 <div class="sec-head">
 <div><span class="eyebrow reveal">Espetáculos</span><h2 class="h2 reveal">VagaMundo <em>apresenta.</em></h2></div>
@@ -126,7 +145,7 @@
 </div>
 </section>
 <!-- ================= FOTOS ================= -->
-<section class="section" id="fotos">
+<section class="section alt" id="fotos">
 <div class="wrap">
 <div class="sec-head">
 <div><span class="eyebrow reveal">Ensaio fotográfico · 10 imagens</span><h2 class="h2 reveal">Antônio Leitão <em>em imagens.</em></h2></div>
@@ -165,9 +184,14 @@
 <div class="wrap">
 <span class="eyebrow">Convide este artista</span>
 <h2>Leve Antônio Leitão para <em>o seu evento.</em></h2>
-<p class="lead">Consulte diretamente o artista sobre disponibilidade, espetáculos e condições de apresentação.</p>
+<p class="lead">Consulte diretamente o artista sobre disponibilidade, repertório e condições de apresentação.</p>
 <div class="actions">
 <a class="btn btn-wa" data-contact="antonio" href="#"><svg class="ic"><use href="#i-wa"></use></svg> Chamar no WhatsApp</a>
+<button class="btn ghost" id="repertorio-toggle" type="button" aria-expanded="false" aria-controls="repertorio-panel"><svg class="ic"><use href="#i-play"></use></svg> Ver repertório</button>
+</div>
+<div id="repertorio-panel" class="repertorio-panel" hidden>
+<div class="rep-intro"><span class="eyebrow">Repertório</span><h3>Histórias, bonecos <em>e música.</em></h3><p>O que Antônio Leitão leva para o seu evento.</p></div>
+<ul class="rep-lista"><li>Contação de histórias</li><li>Teatro de mamulengos</li><li>Música</li><li>Casa de Farinha</li><li>Marionete</li></ul>
 </div>
 <p class="fine">Contato direto, sem intermediação nem comissão da plataforma. </p>
 </div>
@@ -192,7 +216,20 @@
 <div class="lb-cap"></div>
 </div>
 <dialog aria-labelledby="dlg-title" class="modal" id="contact-dialog"><div class="modal-in"><button aria-label="Fechar" class="x" data-close="" type="button"><svg class="ic"><use href="#i-x"></use></svg></button><span class="eyebrow" id="dlg-eyebrow">Em breve</span><h3 id="dlg-title"></h3><p id="dlg-text"></p><div class="actions"><button class="btn" data-close="" type="button">Entendi</button></div></div></dialog>
-<script src="script.js?v=20261226d" defer></script>
+<script src="script.js?v=20261227a" defer></script>
+<script>
+(function(){
+  const toggle=document.getElementById('repertorio-toggle');
+  const panel=document.getElementById('repertorio-panel');
+  if(!toggle||!panel)return;
+  toggle.addEventListener('click',function(){
+    const opening=panel.hidden;
+    panel.hidden=!opening;
+    toggle.setAttribute('aria-expanded',String(opening));
+    if(opening){panel.scrollIntoView({behavior:'smooth',block:'nearest'});}
+  });
+})();
+</script>
 <script>
 /* Garantia: se o script.js não rodar (ou estiver desatualizado no cache),
    as fotos aparecem mesmo assim. */
@@ -239,6 +276,7 @@ document.documentElement.lang='en';
 
 const NAMES={};const N=t=>t;
 const D={
+ 'em cena.':'on stage.','Fotografias mostram presença; o vídeo mostra a história acontecendo.':'Photographs show presence; the video shows the story happening.','Reproduzir vídeo de Antônio Leitão':'Play Antônio Leitão’s video','Vídeo de Antônio Leitão':'Antônio Leitão’s video','Histórias, bonecos':'Stories, puppets','e música.':'and music.','O que Antônio Leitão leva para o seu evento.':'What Antônio Leitão brings to your event.','Contação de histórias':'Storytelling','Teatro de mamulengos':'Mamulengo puppet theatre','Marionete':'Marionette',
  /* perfil Antônio Leitão */
  'Professor de crianças e contador de histórias. Com o VagaMundo, une educação e o resgate de histórias tradicionais em fantoches, sanfona e violão.':'Children’s teacher and storyteller. With VagaMundo, he brings education and the revival of traditional stories together through hand puppets, accordion and guitar.',
  'Chamar Antônio':'Message Antônio',
@@ -268,7 +306,7 @@ const D={
  'Bonecos':'Puppets',
  'Público':'Audience',
  'Leve Antônio Leitão para':'Bring Antônio Leitão to',
- 'Consulte diretamente o artista sobre disponibilidade, espetáculos e condições de apresentação.':'Ask the artist directly about availability, shows and performance terms.',
+ 'Consulte diretamente o artista sobre disponibilidade, repertório e condições de apresentação.':'Ask the artist directly about availability, repertoire and performance terms.',
  'Violão, voz e uma mesa cheia de personagens.':'Guitar, voice and a table full of characters.',
  'Antônio Leitão canta e toca violão atrás de uma mesa com bonecos de madeira':'Antônio Leitão sings and plays guitar behind a table of wooden puppets',
  'A sanfona abre, a história começa.':'The accordion opens, the story begins.',
