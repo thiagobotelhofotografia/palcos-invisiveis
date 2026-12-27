@@ -26,6 +26,8 @@
 .p-hero .hero-photo img{object-position:50% 12%}
 .p-name{font-size:clamp(62px,11.2vw,184px);line-height:.92}
 .qb b{font-size:clamp(20px,2vw,28px);line-height:1.15}
+.hero-par{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:480px){.hero-par{flex-wrap:nowrap;gap:8px;width:100%}.hero-par .btn{flex:1 1 auto;padding:0 12px;gap:7px;font-size:12px;letter-spacing:.03em;white-space:nowrap}}
 .shows{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px)}
 .show img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:18px;display:block}
 .show h3{font-size:clamp(30px,3.2vw,46px);line-height:1.05;margin:22px 0 10px}
@@ -83,7 +85,7 @@
 <p class="lead rise d3">Professor de crianças e contador de histórias. Com o VagaMundo, une educação e o resgate de histórias tradicionais em fantoches, sanfona e violão.</p>
 <div class="actions rise d3">
 <a class="btn" data-contact="antonio" href="#"><svg class="ic"><use href="#i-wa"></use></svg> Chamar no WhatsApp</a>
-<a class="btn ghost" href="#fotos">Ver as fotos</a>
+<span class="hero-par"><a class="btn ghost" href="#fotos">Ver as fotos</a><a class="btn ghost" href="#video"><svg class="ic"><use href="#i-play"></use></svg> Assistir ao vídeo</a></span>
 </div>
 </div>
 </div>
