@@ -19,7 +19,8 @@ const CONFIG = {
 
   /* ---------- cabeçalho + menu ---------- */
   const header = $("#top-header");
-  const onScroll = () => header && header.classList.toggle("solid", window.scrollY > 40);
+  let nudging = false;
+  const onScroll = () => header && !nudging && header.classList.toggle("solid", window.scrollY > 40);
   onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
   const burger = $(".burger");
   if (burger) {
@@ -34,6 +35,45 @@ const CONFIG = {
     document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
   }
 
+
+  /* ---------- mexidinha ao abrir ----------
+     Mostra que há mais conteúdo embaixo: a página sobe um pouco e volta.
+     Só acontece no topo e para assim que a pessoa toca, rola ou digita. */
+  (function () {
+    if (reduce || location.hash) return;
+    const root = document.documentElement;
+    const evs = ["wheel", "touchstart", "pointerdown", "keydown"];
+    let off = false, armed = false;
+    const end = () => {
+      if (off) return;
+      off = true; evs.forEach(e => window.removeEventListener(e, end));
+      if (nudging) { nudging = false; root.style.scrollBehavior = ""; onScroll(); }
+    };
+    evs.forEach(e => window.addEventListener(e, end, { passive: true }));
+    const run = () => {
+      if (off) return;
+      if (document.hidden) { document.addEventListener("visibilitychange", () => setTimeout(run, 500), { once: true }); return; }
+      if (window.scrollY > 4 || root.scrollHeight - window.innerHeight < 200) return end();
+      const amp = Math.max(80, Math.min(130, window.innerHeight * .14));
+      const ease = x => .5 - Math.cos(Math.PI * x) / 2;
+      /* [duração em ms, altura no fim do trecho] */
+      const steps = [[480, 1], [420, 0], [320, .45], [340, 0]];
+      let i = 0, from = 0, t0 = null;
+      nudging = true; root.style.scrollBehavior = "auto";
+      const frame = t => {
+        if (off) return;
+        if (t0 === null) t0 = t;
+        const k = Math.min(1, (t - t0) / steps[i][0]);
+        window.scrollTo(0, amp * (from + (steps[i][1] - from) * ease(k)));
+        if (k === 1) { from = steps[i][1]; t0 = t; if (++i === steps.length) return end(); }
+        requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    };
+    const arm = () => { if (!armed) { armed = true; setTimeout(run, 900); } };
+    if (document.readyState === "complete") arm();
+    else { window.addEventListener("load", arm); setTimeout(arm, 2000); }
+  })();
 
   window.__piLoader = true; /* avisa a página que este código está atualizado */
   /* ---------- primeira dobra primeiro ----------
