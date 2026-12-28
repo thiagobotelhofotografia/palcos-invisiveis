@@ -32,7 +32,7 @@
 .show img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:18px;display:block}
 .show h3{font-size:clamp(30px,3.2vw,46px);line-height:1.05;margin:22px 0 10px}
 .show p{color:var(--muted);line-height:1.7;max-width:52ch}
-.repertorio-panel{margin-left:auto;margin-right:auto}.rep-lista{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.17)}.rep-lista li{padding:18px 4px;border-bottom:1px solid rgba(255,255,255,.17);color:#f7f1e8;font-weight:600;font-size:19px}
+.repertorio-panel{margin-left:auto;margin-right:auto}.rep-sub{margin:34px 0 14px;font:600 12px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}.rep-lista li small{display:block;margin-top:6px;font-weight:400;font-size:15px;line-height:1.5;color:rgba(242,236,225,.74)}.rep-lista{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.17)}.rep-lista li{padding:18px 4px;border-bottom:1px solid rgba(255,255,255,.17);color:#f7f1e8;font-weight:600;font-size:19px}
 .show .credito{font-size:14px;margin-top:10px;color:var(--gold)}
 @media (max-width:860px){.shows{grid-template-columns:1fr;gap:44px}.p-hero .hero-photo img{object-position:57% 0}}
 </style>
@@ -108,8 +108,8 @@
 <div class="about-copy">
 <span class="eyebrow reveal">Conheça o artista</span>
 <h2 class="h2 reveal">Brincar, ouvir, <em>aprender.</em></h2>
-<p class="body reveal">Antônio Leitão é professor de crianças, e é dessa base que nasce o seu trabalho como contador de histórias. No VagaMundo, ele une educação e arte: conta, canta, toca sanfona e violão e dá vida aos bonecos para despertar a curiosidade e a imaginação de quem assiste.</p>
-<p class="body reveal">Seu trabalho resgata histórias tradicionais. O vaqueiro de chapéu de couro, o boi enfeitado de fitas e o trabalho na casa de farinha apresentam costumes, ofícios e saberes do Nordeste de um jeito lúdico, com a plateia bem perto.</p>
+<p class="body reveal">Antônio Leitão é professor de crianças, e é dessa base que nasce o seu trabalho como contador de histórias. No VagaMundo, que fundou em 2016, ele une educação e arte: conta, canta, toca sanfona e violão e dá vida aos bonecos para despertar a curiosidade e a imaginação de quem assiste.</p>
+<p class="body reveal">Seu trabalho resgata histórias tradicionais. O vaqueiro de chapéu de couro, o boi enfeitado de fitas e o trabalho na casa de farinha apresentam costumes, ofícios e saberes do Nordeste de um jeito lúdico, com a plateia bem perto. Em cena, os papéis se invertem: os bonecos usam Antônio para perpetuar as histórias.</p>
 <p class="pull reveal">Arte e cultura deixam as ruas mais alegres e seguras.</p>
 <p class="small reveal" style="margin-top:12px">Frase do estandarte do VagaMundo</p>
 </div>
@@ -192,6 +192,9 @@
 </div>
 <div id="repertorio-panel" class="repertorio-panel" hidden>
 <div class="rep-intro"><span class="eyebrow">Repertório</span><h3>Histórias, bonecos <em>e música.</em></h3><p>O que Antônio Leitão leva para o seu evento.</p></div>
+<h4 class="rep-sub">Peças e histórias</h4>
+<ul class="rep-lista"><li>O Romance do Vaqueiro Benedito<small>Apresentada em escolas, na feira livre e na Estação Cultural de Itaici, em Indaiatuba, em 2024 e 2025.</small></li><li>As Bravatas do Professor Tiridá na Fazenda do Coronel de Javunda<small>Peça contemplada pelo Proac 2024 de Cultura Popular Brasileira.</small></li><li>Encontro com o Curupira<small>Apresentada em escolas, praças e saraus de Indaiatuba e Campinas, em 2023 e 2024.</small></li><li>As Aventuras do Vaqueiro Benedito<small>Peça autoral, apresentada em Indaiatuba e Campinas, em 2017 e 2018.</small></li><li>História do Saci<small>Contação de história para o Dia do Saci, em praça e escola de Indaiatuba, em 2022 e 2023.</small></li></ul>
+<h4 class="rep-sub">Linguagens</h4>
 <ul class="rep-lista"><li>Contação de histórias</li><li>Teatro de mamulengos</li><li>Música</li><li>Casa de Farinha</li><li>Marionete</li></ul>
 </div>
 <p class="fine">Contato direto, sem intermediação nem comissão da plataforma. </p>
@@ -282,7 +285,7 @@ const D={
  'Professor de crianças e contador de histórias. Com o VagaMundo, une educação e o resgate de histórias tradicionais em fantoches, sanfona e violão.':'Children’s teacher and storyteller. With VagaMundo, he brings education and the revival of traditional stories together through hand puppets, accordion and guitar.',
  'Chamar Antônio':'Message Antônio',
  'Espetáculos':'Shows',
- 'Ver as fotos':'See the photos',
+ 'Ver as fotos':'See the photos','Peças e histórias':'Plays and stories','Linguagens':'Art forms','História do Saci':'The Story of Saci','Apresentada em escolas, na feira livre e na Estação Cultural de Itaici, em Indaiatuba, em 2024 e 2025.':'Performed in schools, at the street market and at Estação Cultural de Itaici, in Indaiatuba, in 2024 and 2025.','Peça contemplada pelo Proac 2024 de Cultura Popular Brasileira.':'Play awarded a 2024 Proac grant for Brazilian Popular Culture.','Apresentada em escolas, praças e saraus de Indaiatuba e Campinas, em 2023 e 2024.':'Performed in schools, squares and open cultural gatherings in Indaiatuba and Campinas, in 2023 and 2024.','Peça autoral, apresentada em Indaiatuba e Campinas, em 2017 e 2018.':'Original play, performed in Indaiatuba and Campinas in 2017 and 2018.','Contação de história para o Dia do Saci, em praça e escola de Indaiatuba, em 2022 e 2023.':'Storytelling for Saci Day, in a square and a school in Indaiatuba, in 2022 and 2023.',
  'VagaMundo · Teatro popular de bonecos':'VagaMundo · Popular puppet theatre',
  'Contação de histórias e teatro de bonecos':'Storytelling and puppet theatre',
  'Cidades':'Cities',
@@ -292,8 +295,8 @@ const D={
  'Retrato de Antônio Leitão tocando violão':'Portrait of Antônio Leitão playing guitar',
  'Brincar, ouvir,':'Play, listen,',
  'aprender.':'learn.',
- 'Antônio Leitão é professor de crianças, e é dessa base que nasce o seu trabalho como contador de histórias. No VagaMundo, ele une educação e arte: conta, canta, toca sanfona e violão e dá vida aos bonecos para despertar a curiosidade e a imaginação de quem assiste.':'Antônio Leitão is a children’s teacher, and his work as a storyteller grows from that foundation. In VagaMundo, he brings education and art together: he tells, sings, plays accordion and guitar, and brings puppets to life to spark the audience’s curiosity and imagination.',
- 'Seu trabalho resgata histórias tradicionais. O vaqueiro de chapéu de couro, o boi enfeitado de fitas e o trabalho na casa de farinha apresentam costumes, ofícios e saberes do Nordeste de um jeito lúdico, com a plateia bem perto.':'His work revives traditional stories. The cowherd in his leather hat, the ox decked in ribbons and the work of the cassava flour mill introduce customs, crafts and knowledge from Brazil’s Northeast in a playful way, with the audience up close.',
+ 'Antônio Leitão é professor de crianças, e é dessa base que nasce o seu trabalho como contador de histórias. No VagaMundo, que fundou em 2016, ele une educação e arte: conta, canta, toca sanfona e violão e dá vida aos bonecos para despertar a curiosidade e a imaginação de quem assiste.':'Antônio Leitão is a children’s teacher, and his work as a storyteller grows from that foundation. In VagaMundo, which he founded in 2016, he brings education and art together: he tells, sings, plays accordion and guitar, and brings puppets to life to spark the audience’s curiosity and imagination.',
+ 'Seu trabalho resgata histórias tradicionais. O vaqueiro de chapéu de couro, o boi enfeitado de fitas e o trabalho na casa de farinha apresentam costumes, ofícios e saberes do Nordeste de um jeito lúdico, com a plateia bem perto. Em cena, os papéis se invertem: os bonecos usam Antônio para perpetuar as histórias.':'His work revives traditional stories. The cowherd in his leather hat, the ox decked in ribbons and the work of the cassava flour mill introduce customs, crafts and knowledge from Brazil’s Northeast in a playful way, with the audience up close. On stage, the roles are reversed: the puppets use Antônio to keep the stories alive.',
  'Arte e cultura deixam as ruas mais alegres e seguras.':'Art and culture make the streets happier and safer.',
  'Frase do estandarte do VagaMundo':'From the VagaMundo banner',
  'Texto editorial elaborado a partir das fotografias e de informações do projeto. Biografia, trajetória e detalhes das apresentações serão confirmados com o artista.':'Editorial text based on the photographs and on information from the project. Biography, career and show details will be confirmed with the artist.',
