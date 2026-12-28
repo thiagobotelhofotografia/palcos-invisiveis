@@ -56,6 +56,13 @@
 .vant .ic{color:var(--gold);font-size:24px}.vant b{display:block;margin:12px 0 6px;font-size:18px;line-height:1.3;color:var(--ink)}.vant p{color:var(--muted);font-size:15.5px;line-height:1.65}
 #valores .nota-desloc{margin-top:22px}
 @media (max-width:960px){.planos{grid-template-columns:1fr;gap:28px;max-width:520px}.vant{grid-template-columns:1fr;gap:30px}}
+.timeline.tres{grid-template-columns:repeat(3,1fr);margin-top:36px}
+.vant1{list-style:none;margin:0 0 36px;padding:0;display:flex;flex-wrap:wrap;gap:12px 32px}.vant1 li{display:flex;gap:10px;align-items:center;font-size:16px;line-height:1.4}.vant1 .ic{flex:none;color:var(--gold);font-size:17px}
+.plano li{position:relative}.plano li .info-b{margin:-9px 0 -9px -10px;height:40px}.plano li .info-b .ic{margin:0;font-size:18px}
+.renova{display:grid;grid-template-columns:1fr 1.2fr;gap:24px 48px;align-items:center}.renova .renova-v{margin-top:0}.renova .sim{margin:0}
+#passos,#valores,#duvidas{padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(56px,7vw,96px)}
+#valores .sec-head{margin-bottom:28px}@media (min-width:961px){.plano .quem{min-height:0}}
+@media (max-width:960px){.renova{grid-template-columns:1fr}.timeline.tres{grid-template-columns:1fr;gap:14px;row-gap:14px}}
 </style>
 </head>
 <body>
@@ -85,9 +92,7 @@
 <button aria-controls="nav" aria-expanded="false" aria-label="Abrir menu" class="burger" type="button"><span></span></button>
 <nav aria-label="Principal" class="nav" id="nav">
 <a href="#passos">Como funciona</a>
-<a href="#recebe">O que você recebe</a>
 <a href="#valores">Valores</a>
-<a href="#pagamento">Pagamento</a>
 <a href="#duvidas">Dúvidas</a>
 <a class="btn sm ghost" href="index.html">Quero contratar um artista</a>
 <a class="btn sm" data-contact="projeto" href="#">Quero participar <svg class="ic"><use href="#i-arrow"></use></svg></a>
@@ -101,7 +106,7 @@
 <span class="eyebrow rise d1">Para artistas</span>
 <h1 class="rise d2" style="font-size:clamp(52px,9vw,148px);line-height:.92;letter-spacing:-.015em;margin:22px 0 28px">Seu talento merece<br/>um <em>portfólio</em> à altura.</h1>
 <div class="p-hero-row">
-<p class="lead rise d3">Fazemos um ensaio com você, com fotografias profissionais e vídeo de apresentação. Esse material vira o seu portfólio aqui no site, numa página só sua, que apresenta o seu trabalho para quem quer contratar.</p>
+<p class="lead rise d3">Fotos e vídeo profissionais numa página só sua, para mostrar a quem quer contratar.</p>
 <div class="actions rise d3">
 <a class="btn" href="#passos">Como funciona</a>
 <a class="btn ghost" href="#valores">Quanto&nbsp;custa</a>
@@ -109,142 +114,53 @@
 </div>
 </div>
 </section>
-<div class="quickbar"><div class="wrap">
-<div class="qb"><small>O ensaio</small><b>10 a 25 fotos + vídeo</b></div>
-<div class="qb"><small>No site</small><b>6 meses ou 1 ano</b></div>
-<div class="qb"><small>Depois</small><b>Renova se quiser continuar</b></div>
-<div class="qb"><small>Contato</small><b>WhatsApp direto com você</b></div>
-</div></div>
 <section class="section" id="passos">
 <div class="wrap">
 <div class="sec-head">
 <div><span class="eyebrow reveal">Como funciona</span><h2 class="h2 reveal">Um ensaio que vira <em>o seu portfólio.</em></h2></div>
-<p class="lead reveal">As fotos e o vídeo do ensaio vão para a sua página no Palcos Invisíveis e apresentam o seu trabalho para quem procura um artista. O portfólio fica ativo por 6 meses ou 1 ano, conforme o plano.</p>
 </div>
-<div class="timeline">
-<div class="tl reveal"><span class="n">01</span><h4>O ensaio</h4><p>Uma sessão para produzir as fotografias profissionais e gravar o vídeo de apresentação do seu plano.</p></div>
-<div class="tl reveal" style="--d:.1s"><span class="n">02</span><h4>Seu portfólio no site</h4><p>As fotos e o vídeo vão para uma página só sua, com biografia, repertório e um botão de WhatsApp.</p></div>
-<div class="tl reveal" style="--d:.2s"><span class="n">03</span><h4>No ar e nos stories</h4><p>Seu portfólio fica visível para quem quer contratar por 6 meses ou 1 ano. Nesse tempo, você também aparece nos stories do @palcosinvisiveis.</p></div>
-<div class="tl reveal" style="--d:.3s"><span class="n">04</span><h4>Renovação, se quiser</h4><p>A renovação não é obrigatória. Para continuar no site, você pode fazer um novo ensaio ou manter o que já fez. Se não renovar, sua página sai do site.</p></div>
+<div class="timeline tres">
+<div class="tl reveal"><span class="n">01</span><h4>O ensaio</h4><p>Fotos e vídeo feitos na mesma sessão.</p></div>
+<div class="tl reveal"><span class="n">02</span><h4>Sua página no ar</h4><p>Com biografia, repertório e botão de WhatsApp.</p></div>
+<div class="tl reveal"><span class="n">03</span><h4>Divulgação</h4><p>Você aparece na busca do site e nos stories do @palcosinvisiveis.</p></div>
 </div>
-</div>
-</section>
-<section class="section paper" id="projeto">
-<div class="wrap">
-<span class="eyebrow reveal">A ideia</span>
-<h2 class="manifesto reveal" style="margin-top:22px">Talento você já tem. Falta ser <em>encontrado.</em></h2>
-<div class="project-grid" style="margin-top:clamp(44px,6vw,80px)">
-<div class="project-copy">
-<p class="lead reveal">Muita gente contrataria o seu trabalho, mas ainda não conhece você nem sabe como chamar para um aniversário, um casamento, um bar ou um evento.</p>
-<p class="lead reveal">O Palcos Invisíveis é a vitrine que resolve isso: uma página profissional com suas melhores fotos e vídeos, biografia, estilo e repertório, e um botão de WhatsApp para quem quer contratar falar direto com você.</p>
-<div class="actions reveal"><a class="btn dark" data-contact="projeto" href="#">Quero participar <svg class="ic"><use href="#i-arrow"></use></svg></a><a class="btn ghost" href="nourrant.html">Ver um perfil completo</a></div>
-</div>
-<div aria-label="Exemplo de perfil de artista" class="reveal">
-<div class="phone">
-<div class="phone-notch"></div>
-<div class="phone-screen">
-<img loading="lazy" decoding="async" alt="Nourrant em pé na plataforma, com o violão ao lado" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="assets/img/04-700.webp" data-srcset="assets/img/04-700.webp 700w, assets/img/04-1000.webp 1000w, assets/img/04.webp 1302w" sizes="340px"/>
-<div class="phone-body">
-<span class="tag">Artista em destaque</span>
-<h4>Nourrant</h4>
-<div class="phone-chips"><span>Voz e violão</span><span>São Paulo</span><span>Música ao vivo</span></div>
-<div class="phone-rows"><div>Linguagem <b>Voz e violão</b></div><div>Repertório <b>Disponível</b></div><div>Contato <b>WhatsApp direto</b></div></div>
-<div class="phone-cta"><svg class="ic" style="font-size:16px"><use href="#i-wa"></use></svg> Chamar no WhatsApp</div>
-</div>
-</div>
-<div aria-hidden="true" class="phone-labels"><span class="l1">Fotos profissionais</span><span class="l2">Vídeo de apresentação</span><span class="l3">Contato direto</span></div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section class="section" id="recebe">
-<div class="wrap">
-<div class="sec-head">
-<div><span class="eyebrow reveal">O que você recebe</span><h2 class="h2 reveal">Tudo para <em>ser visto</em> e ser chamado.</h2></div>
-<p class="lead reveal">Um ensaio profissional, uma página só sua e divulgação nos stories: tudo para você ser encontrado por quem quer contratar.</p>
-</div>
-<div class="recebe-list" style="max-width:880px">
-<div><ul class="included">
-<li class="reveal"><svg class="ic"><use href="#i-user"></use></svg><div><b>Página individual no site</b><span>Seu portfólio com fotos, vídeo, biografia, linguagem artística, repertório e contato direto.</span></div></li>
-<li class="reveal"><svg class="ic"><use href="#i-camera"></use></svg><div><b>Ensaio de fotos e vídeo</b><span>De 10 a 25 fotografias profissionais e vídeo de apresentação, conforme o plano.</span></div></li>
-<li class="reveal"><svg class="ic"><use href="#i-play"></use></svg><div><b>Divulgação no Instagram</b><span>Enquanto o seu portfólio estiver ativo, você aparece nos stories do @palcosinvisiveis, em rodízio com os outros artistas.</span></div></li>
-<li class="reveal"><svg class="ic"><use href="#i-info"></use></svg><div><b>Local do ensaio e agendamento</b><span>O valor do plano não inclui locação de estúdio ou de qualquer outro espaço. Cabe ao artista escolher e providenciar o local, arcar com eventuais custos de locação e consultar a disponibilidade do fotógrafo antes de confirmar a sessão.</span></div></li>
-<li class="reveal"><svg class="ic"><use href="#i-wa"></use></svg><div><b>Botão de WhatsApp direto</b><span>Quem contrata chama você sem intermediários e sem comissão da plataforma.</span></div></li>
-<li class="reveal"><svg class="ic"><use href="#i-search"></use></svg><div><b>Busca por linguagem, instrumento e estilo</b><span>Seu perfil aparece para quem procura exatamente o que você faz.</span></div></li>
-<li class="reveal"><svg class="ic"><use href="#i-refresh"></use></svg><div><b>Manutenção da página</b><span>Repertório e descrição podem ser atualizados a cada 2 meses. Mudanças de WhatsApp ou Instagram são realizadas em até 24 horas após a solicitação.</span></div></li>
-</ul></div>
-</div>
-</div>
-</section>
-
-<section class="section paper" id="compromissos">
-<div class="wrap">
-<div class="sec-head">
-<div><span class="eyebrow reveal">Nossos compromissos</span><h2 class="h2 reveal">Transparência <em>desde o primeiro dia.</em></h2></div>
-<p class="lead reveal">Um projeto que depende de confiança precisa ser claro sobre o que faz, o que cobra e o que não promete.</p>
-</div>
-<div class="vows">
-<div class="vow reveal"><svg class="ic"><use href="#i-chat"></use></svg><h3>Contato direto, sem comissão</h3><p>A conversa entre contratante e artista acontece sem a plataforma no meio e sem taxa sobre o contato.</p></div>
-<div class="vow reveal" style="--d:.1s"><svg class="ic"><use href="#i-camera"></use></svg><h3>Imagem sempre autorizada</h3><p>Só publicamos fotos e vídeos de quem autorizou o uso da própria imagem.</p></div>
-<div class="vow reveal" style="--d:.2s"><svg class="ic"><use href="#i-shield"></use></svg><h3>Respeito às regras</h3><p>As gravações em locais públicos, estações e transportes seguem as regras de cada local e são agendadas com antecedência.</p></div>
-<div class="vow reveal" style="--d:.3s"><svg class="ic"><use href="#i-info"></use></svg><h3>Sem promessas vazias</h3><p>Damos visibilidade e facilitamos o contato, mas não prometemos nem garantimos contratações.</p></div>
-</div>
+<div class="actions reveal" style="margin-top:32px"><a class="btn ghost" href="nourrant.html">Ver um portfólio pronto</a></div>
 </div>
 </section>
 <section class="section" id="valores">
 <div class="wrap">
 <div class="sec-head">
 <div><span class="eyebrow reveal">Valores</span><h2 class="h2 reveal">Quanto custa <em>o seu portfólio.</em></h2></div>
-<p class="lead reveal">Um plano para cada momento da carreira, todos com ensaio, página própria e divulgação nos stories. Ao final, você decide se quer renovar.</p>
 </div>
+<ul class="vant1 reveal"><li><svg class="ic"><use href="#i-check"></use></svg><span>Site amplamente divulgado</span></li><li><svg class="ic"><use href="#i-check"></use></svg><span>Fotos e vídeo profissionais</span></li><li><svg class="ic"><use href="#i-check"></use></svg><span>Página para compartilhar como portfólio</span></li></ul>
 <div class="planos">
-<article class="plano reveal"><h3>Primeiro Palco</h3><p class="quem">Para quem está iniciando e precisa do primeiro portfólio profissional.</p><div class="price"><small>R$</small><strong>400</strong></div><div class="prazo"><span class="prazo-t">6 meses com portfólio ativo no site</span><button class="info-b" type="button" aria-label="O que isso significa?" aria-expanded="false" aria-controls="info-1"><svg class="ic"><use href="#i-info"></use></svg></button><div class="info-q" id="info-1" role="note" hidden>Depois do ensaio, você recebe as suas fotos e o seu vídeo. O seu portfólio permanece online no site por 6 meses.</div></div><ul><li><svg class="ic"><use href="#i-check"></use></svg><span>10 fotos profissionais</span></li><li><svg class="ic"><use href="#i-check"></use></svg><span>1 vídeo de até 4 minutos</span></li><li><svg class="ic"><use href="#i-check"></use></svg><span>Página própria com WhatsApp direto</span></li><li><svg class="ic"><use href="#i-check"></use></svg><span>Divulgação nos stories do @palcosinvisiveis</span></li></ul><a class="btn ghost" data-contact="projeto" href="#">Quero este plano</a></article>
-<article class="plano reveal destaque"><h3>Pé na Estrada</h3><p class="quem">Para quem já está na estrada e quer mostrar mais do seu trabalho.</p><div class="price"><small>R$</small><strong>700</strong></div><div class="prazo"><span class="prazo-t">1 ano com portfólio ativo no site</span><button class="info-b" type="button" aria-label="O que isso significa?" aria-expanded="false" aria-controls="info-2"><svg class="ic"><use href="#i-info"></use></svg></button><div class="info-q" id="info-2" role="note" hidden>Depois do ensaio, você recebe as suas fotos e o seu vídeo. O seu portfólio permanece online no site por 1 ano.</div></div><ul><li><svg class="ic"><use href="#i-check"></use></svg><span>15 fotos profissionais</span></li><li><svg class="ic"><use href="#i-check"></use></svg><span>1 vídeo de até 6 minutos</span></li><li><svg class="ic"><use href="#i-check"></use></svg><span>Página própria com WhatsApp direto</span></li><li><svg class="ic"><use href="#i-check"></use></svg><span>Divulgação nos stories do @palcosinvisiveis</span></li></ul><a class="btn" data-contact="projeto" href="#">Quero este plano</a></article>
-<article class="plano reveal"><h3>Palco Completo</h3><p class="quem">Para grupos: bandas, duos, trupes e companhias.</p><div class="price"><small>R$</small><strong>1.200</strong></div><div class="prazo"><span class="prazo-t">1 ano com portfólio ativo no site</span><button class="info-b" type="button" aria-label="O que isso significa?" aria-expanded="false" aria-controls="info-3"><svg class="ic"><use href="#i-info"></use></svg></button><div class="info-q" id="info-3" role="note" hidden>Depois do ensaio, o grupo recebe as fotos, os vídeos e o press kit. O portfólio permanece online no site por 1 ano.</div></div><ul><li><svg class="ic"><use href="#i-check"></use></svg><span>25 fotos profissionais</span></li><li><svg class="ic"><use href="#i-check"></use></svg><span>1 vídeo de até 10 minutos</span></li><li><svg class="ic"><use href="#i-check"></use></svg><span>2 vídeos de até 1 minuto para stories</span></li><li><svg class="ic"><use href="#i-check"></use></svg><span>Press kit incluso</span></li><li><svg class="ic"><use href="#i-check"></use></svg><span>Página própria com WhatsApp direto</span></li><li><svg class="ic"><use href="#i-check"></use></svg><span>Divulgação nos stories do @palcosinvisiveis</span></li></ul><a class="btn ghost" data-contact="projeto" href="#">Quero este plano</a></article>
+<article class="plano reveal"><h3>Primeiro Palco</h3><p class="quem">Para quem está iniciando.</p><div class="price"><small>R$</small><strong>400</strong></div><div class="prazo"><span class="prazo-t">6 meses com portfólio ativo no site</span><button class="info-b" type="button" aria-label="O que isso significa?" aria-expanded="false" aria-controls="info-1"><svg class="ic"><use href="#i-info"></use></svg></button><div class="info-q" id="info-1" role="note" hidden>Depois do ensaio, você recebe as suas fotos e o seu vídeo. O seu portfólio permanece online no site por 6 meses.</div></div><ul><li><svg class="ic"><use href="#i-check"></use></svg><span>10 fotos profissionais</span></li><li><svg class="ic"><use href="#i-check"></use></svg><span>1 vídeo de até 4 minutos</span></li><li><svg class="ic"><use href="#i-check"></use></svg><span>Página própria com WhatsApp direto</span></li><li><svg class="ic"><use href="#i-check"></use></svg><span>Divulgação nos stories do @palcosinvisiveis</span></li></ul><a class="btn ghost" data-contact="projeto" href="#">Quero este plano</a></article>
+<article class="plano reveal destaque"><h3>Pé na Estrada</h3><p class="quem">Para quem já está na estrada.</p><div class="price"><small>R$</small><strong>700</strong></div><div class="prazo"><span class="prazo-t">1 ano com portfólio ativo no site</span><button class="info-b" type="button" aria-label="O que isso significa?" aria-expanded="false" aria-controls="info-2"><svg class="ic"><use href="#i-info"></use></svg></button><div class="info-q" id="info-2" role="note" hidden>Depois do ensaio, você recebe as suas fotos e o seu vídeo. O seu portfólio permanece online no site por 1 ano.</div></div><ul><li><svg class="ic"><use href="#i-check"></use></svg><span>15 fotos profissionais</span></li><li><svg class="ic"><use href="#i-check"></use></svg><span>1 vídeo de até 6 minutos</span></li><li><svg class="ic"><use href="#i-check"></use></svg><span>Página própria com WhatsApp direto</span></li><li><svg class="ic"><use href="#i-check"></use></svg><span>Divulgação nos stories do @palcosinvisiveis</span></li></ul><a class="btn" data-contact="projeto" href="#">Quero este plano</a></article>
+<article class="plano reveal"><h3>Palco Completo</h3><p class="quem">Para grupos, bandas e companhias.</p><div class="price"><small>R$</small><strong>1.200</strong></div><div class="prazo"><span class="prazo-t">1 ano com portfólio ativo no site</span><button class="info-b" type="button" aria-label="O que isso significa?" aria-expanded="false" aria-controls="info-3"><svg class="ic"><use href="#i-info"></use></svg></button><div class="info-q" id="info-3" role="note" hidden>Depois do ensaio, o grupo recebe as fotos, os vídeos e o press kit. O portfólio permanece online no site por 1 ano.</div></div><ul><li><svg class="ic"><use href="#i-check"></use></svg><span>25 fotos profissionais</span></li><li><svg class="ic"><use href="#i-check"></use></svg><span>1 vídeo de até 10 minutos</span></li><li><svg class="ic"><use href="#i-check"></use></svg><span>2 vídeos de até 1 minuto para stories</span></li><li><svg class="ic"><use href="#i-check"></use></svg><span>Press kit incluso</span><button class="info-b" type="button" aria-label="O que é press kit?" aria-expanded="false" aria-controls="info-4"><svg class="ic"><use href="#i-info"></use></svg></button><div class="info-q" id="info-4" role="note" hidden>PDF com biografia, fotos, repertório, vídeo e contato, para enviar a casas de show, produtores, imprensa e editais.</div></li><li><svg class="ic"><use href="#i-check"></use></svg><span>Página própria com WhatsApp direto</span></li><li><svg class="ic"><use href="#i-check"></use></svg><span>Divulgação nos stories do @palcosinvisiveis</span></li></ul><a class="btn ghost" data-contact="projeto" href="#">Quero este plano</a></article>
 </div>
-<div class="renova reveal"><h3>Após o período de ativação, tem como renovar?</h3><p class="sim">Sim, fazendo um novo ensaio ou mantendo o ensaio que já fez.</p><div class="renova-op"><div><h4>Se quiser fazer um novo ensaio</h4><p>É só contratar um dos três planos acima, com fotos e vídeos novos.</p></div><div><h4>Se quiser manter o ensaio que já fez, custa:</h4><div class="renova-v"><div><b>Semestral</b><div class="price"><small>R$</small><strong>180</strong></div><p>Mais 6 meses com portfólio ativo</p></div><div><b>Anual</b><div class="price"><small>R$</small><strong>300</strong></div><p>Mais 1 ano com portfólio ativo</p></div></div></div></div></div>
-<div class="obs reveal"><h3>Observações</h3><dl><div><dt>Estúdio</dt><dd>A locação de estúdio ou de outro espaço fica por conta do artista.</dd></div><div><dt>Deslocamento</dt><dd>Há taxa de deslocamento para ensaios fora de São Paulo capital.</dd></div><div><dt>Ensaio</dt><dd>As fotos e os vídeos são feitos na mesma sessão.</dd></div><div><dt>Pagamento</dt><dd>Pix ou cartão de crédito ou débito. No cartão, há acréscimo das taxas da operadora.</dd></div><div><dt>Entrega</dt><dd>Você recebe os arquivos das fotos e dos vídeos, e o press kit, se estiver no plano contratado.</dd></div></dl></div>
-<h3 class="vant-t reveal">Em todos os planos</h3>
-<div class="vant"><div class="reveal"><svg class="ic"><use href="#i-search"></use></svg><b>Site amplamente divulgado</b><p>O Palcos Invisíveis é divulgado o tempo todo, e o seu portfólio aparece nos stories do @palcosinvisiveis.</p></div><div class="reveal"><svg class="ic"><use href="#i-camera"></use></svg><b>Fotos e vídeo profissionais</b><p>Um ensaio feito para mostrar o seu trabalho com qualidade.</p></div><div class="reveal"><svg class="ic"><use href="#i-user"></use></svg><b>Uma página para compartilhar</b><p>Envie o link como seu portfólio: seu repertório e contato direto com o cliente, sem intermediários.</p></div></div>
-<ul class="included">
-<li class="reveal"><svg class="ic"><use href="#i-user"></use></svg><div><b>O que é press kit?</b><span>É a apresentação profissional do artista ou grupo em um só arquivo, em PDF: biografia, melhores fotos, repertório, link do vídeo e contato. Você envia para casas de show, produtores, imprensa e editais. Vem no plano Palco Completo.</span></div></li>
-</ul>
+<div class="renova reveal"><div><h3>Dá para renovar?</h3><p class="sim">Sim, com um novo ensaio (planos acima) ou mantendo o que já fez:</p></div><div class="renova-v"><div><b>Mais 6 meses</b><div class="price"><small>R$</small><strong>180</strong></div></div><div><b>Mais 1 ano</b><div class="price"><small>R$</small><strong>300</strong></div></div></div></div>
+<div class="obs reveal"><h3>Observações</h3><dl><div><dt>Estúdio</dt><dd>Locação por conta do artista.</dd></div><div><dt>Deslocamento</dt><dd>Taxa à parte fora de São Paulo capital.</dd></div><div><dt>Pagamento</dt><dd>Integral, por Pix ou cartão de crédito ou débito (com taxas da operadora).</dd></div><div><dt>Entrega</dt><dd>Você recebe as fotos, os vídeos e o press kit, se estiver no plano.</dd></div></dl></div>
 </div>
 </section>
-<section class="section alt" id="pagamento"><div class="wrap">
-<div class="sec-head"><div><span class="eyebrow reveal">Pagamento</span><h2 class="h2 reveal">Pix ou <em>cartão.</em></h2></div></div>
-<div class="pagar reveal">
-<div class="linha"><h3>Pix</h3><p><b>Valor do plano*</b></p></div>
-<div class="linha"><h3>Cartão de crédito ou débito</h3><p><b>Valor do plano*</b> <span>+ taxas da operadora</span></p></div>
-</div>
-<p class="pagar-nota reveal">Pagamento integral. Você recebe as fotos e o vídeo depois de finalizados.</p>
-<p class="nota-desloc">* Ensaios fora de São Paulo capital: taxa de deslocamento à parte.</p>
-</div></section>
 <section class="section" id="duvidas">
 <div class="wrap faq-grid">
 <div>
 <span class="eyebrow reveal">Dúvidas</span>
 <h2 class="h2 reveal" style="margin-top:18px">Perguntas <em>frequentes.</em></h2>
-<p class="lead reveal" style="margin-top:20px">Ficou com alguma dúvida? Converse com a gente.</p>
 <div class="actions reveal"><a class="btn ghost" data-contact="projeto" href="#">Falar com o projeto <svg class="ic"><use href="#i-arrow"></use></svg></a></div>
 </div>
 <div class="faq reveal">
-<details open=""><summary>Quanto custa para o artista?<svg class="ic"><use href="#i-plus"></use></svg></summary><p>São três planos: Primeiro Palco, para quem está iniciando, R$ 400, com 6 meses no site; Pé na Estrada, para quem já está na estrada, R$ 700, com 1 ano no site; e Palco Completo, para grupos, R$ 1.200, com 1 ano no site. A renovação não é obrigatória: mantendo o ensaio que já fez, custa R$ 180 por mais 6 meses ou R$ 300 por mais 1 ano. Ensaios fora de São Paulo capital têm taxa de deslocamento à parte.</p></details>
-<details><summary>Como posso pagar?<svg class="ic"><use href="#i-plus"></use></svg></summary><p>Você pode pagar o valor do plano à vista por Pix ou no cartão de crédito ou débito, com o acréscimo das taxas da operadora.</p></details>
-<details><summary>Preciso ser músico?<svg class="ic"><use href="#i-plus"></use></svg></summary><p>Não. A plataforma é para artistas de qualquer linguagem: música, dança, teatro, circo, palhaçaria, contação de histórias e outras artes de apresentação. Vale para quem trabalha em palcos, festas, eventos ou na rua.</p></details>
-<details><summary>Quantas fotos e vídeos eu recebo?<svg class="ic"><use href="#i-plus"></use></svg></summary><p>No Primeiro Palco, 10 fotos e 1 vídeo de até 4 minutos. No Pé na Estrada, 15 fotos e 1 vídeo de até 6 minutos. No Palco Completo, 25 fotos, 1 vídeo de até 10 minutos e 2 vídeos de até 1 minuto para stories.</p></details>
-<details><summary>A plataforma cobra comissão das contratações?<svg class="ic"><use href="#i-plus"></use></svg></summary><p>No contato direto pelo site, não. Se um contratante preferir que o responsável pelo projeto selecione e intermedie a contratação, uma comissão poderá ser cobrada, sempre previamente acordada com todas as partes.</p></details>
-<details><summary>A plataforma garante contratações?<svg class="ic"><use href="#i-plus"></use></svg></summary><p>Não. Damos visibilidade, um portfólio profissional e um canal direto de contato, mas cada contratação depende do interesse e da combinação entre contratante e artista.</p></details>
-<details><summary>E as fotos e gravações em locais públicos?<svg class="ic"><use href="#i-plus"></use></svg></summary><p>Só publicamos imagens de quem autorizou o uso. As sessões são agendadas e seguem as regras de cada local, estação ou transporte; sempre que possível, acontecem no seu local de apresentação.</p></details>
-<details><summary>Quando começa?<svg class="ic"><use href="#i-plus"></use></svg></summary><p>Escolha o seu plano e chame a gente pelo WhatsApp. O ensaio é agendado conforme a disponibilidade do fotógrafo.</p></details>
-<details><summary>Quando recebo os arquivos?<svg class="ic"><use href="#i-plus"></use></svg></summary><p>As fotos e os vídeos são entregues após a produção e finalização, junto com o press kit, se estiver no plano contratado.</p></details><details><summary>O ensaio inclui estúdio ou locação de espaço?<svg class="ic"><use href="#i-plus"></use></svg></summary><p>Não. O valor do plano não inclui custos de locação de estúdio ou de qualquer outro ambiente. O artista é responsável por encontrar e providenciar o local do ensaio, assumir eventuais despesas de locação e consultar a disponibilidade do fotógrafo para agendar a sessão.</p></details>
-<details><summary>Posso atualizar meu perfil?<svg class="ic"><use href="#i-plus"></use></svg></summary><p>Sim. Repertório, descrição e outras informações editoriais podem ser atualizados a cada 2 meses. Mudanças de WhatsApp ou Instagram são realizadas em até 24 horas após a solicitação.</p></details><details><summary>O que acontece se eu não renovar ou atrasar o pagamento?<svg class="ic"><use href="#i-plus"></use></svg></summary><p>A renovação não é obrigatória. Se você não renovar, sua página sai do site ao fim do prazo do plano. Para continuar aparecendo, o portfólio precisa estar ativo: dentro do prazo e com os pagamentos em dia. Atrasos podem suspender a exibição do perfil até a regularização.</p></details></div>
+<details><summary>Preciso ser músico?<svg class="ic"><use href="#i-plus"></use></svg></summary><p>Não. Vale para música, dança, teatro, circo, contação de histórias e outras artes.</p></details>
+<details><summary>A plataforma cobra comissão das contratações?<svg class="ic"><use href="#i-plus"></use></svg></summary><p>No contato direto pelo site, não. Só há comissão se o contratante pedir que o projeto intermedeie, sempre combinada antes com todos.</p></details>
+<details><summary>A plataforma garante contratações?<svg class="ic"><use href="#i-plus"></use></svg></summary><p>Não. Damos visibilidade e contato direto, mas a contratação depende do cliente e do artista.</p></details>
+<details><summary>Posso atualizar meu perfil?<svg class="ic"><use href="#i-plus"></use></svg></summary><p>Sim. Textos e repertório, a cada 2 meses. WhatsApp e Instagram, em até 24 horas.</p></details>
+<details><summary>O que acontece se eu não renovar?<svg class="ic"><use href="#i-plus"></use></svg></summary><p>Sua página sai do site ao fim do prazo. Você continua com as fotos e os vídeos que recebeu.</p></details>
+</div>
 </div>
 </section>
 <section class="cta" id="participar">
 <div class="wrap">
-<div><h2>Sua arte também merece <em>ser vista.</em></h2><p>Escolha o seu plano, conte sobre o seu trabalho e vamos marcar o ensaio.</p></div>
+<div><h2>Sua arte também merece <em>ser vista.</em></h2><p>Escolha o seu plano e vamos marcar o ensaio.</p></div>
 <a class="btn" data-contact="projeto" href="#">Quero participar <svg class="ic"><use href="#i-arrow"></use></svg></a>
 </div>
 </section>
@@ -252,7 +168,7 @@
 <footer class="site-footer"><div class="wrap">
 <div class="foot-top">
 <div class="foot-brand"><a aria-label="Palcos Invisíveis — início" class="logo" href="index.html">Palcos <i>Invisíveis</i><span class="dot">.</span></a><p>Uma vitrine digital para os artistas que fazem do Brasil o seu palco.</p></div>
-<div><h5>Para artistas</h5><ul><li><a href="#recebe">O que você recebe</a></li><li><a href="#valores">Valores</a></li><li><a href="#passos">Como funciona</a></li><li><a href="#duvidas">Dúvidas</a></li></ul></div>
+<div><h5>Para artistas</h5><ul><li><a href="#valores">Valores</a></li><li><a href="#passos">Como funciona</a></li><li><a href="#duvidas">Dúvidas</a></li></ul></div>
 <div><h5>Para contratar</h5><ul><li><a href="index.html#artistas">Ver artistas</a></li><li><a href="nourrant.html">Nourrant</a></li></ul></div>
 </div>
 <div class="foot-bottom"><span>© 2026 Palcos Invisíveis · Brasil</span><span class="foot-insta"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg>Siga a plataforma: <a href="https://www.instagram.com/palcosinvisiveis/" target="_blank" rel="noopener noreferrer">@palcosinvisiveis</a></span><span>Fotografia: <a href="https://www.instagram.com/thiagobotelhofotografia/" rel="noopener noreferrer" target="_blank">Thiago Botelho · @thiagobotelhofotografia</a></span></div>
@@ -272,7 +188,7 @@ document.addEventListener('click',function(e){
   const el=e.target.closest&&e.target.closest('.plano [data-contact]');if(!el)return;
   const num=(typeof CONFIG!=='undefined'&&CONFIG.whatsappProjeto||'').replace(/\D/g,'');if(!num)return;
   const c=el.closest('.plano'),t=q=>c.querySelector(q).textContent.trim(),en=/^en/i.test(document.documentElement.lang);
-  const itens=[...c.querySelectorAll('li')].map(x=>'✅ '+x.textContent.trim()).join('\n');
+  const itens=[...c.querySelectorAll('li')].map(x=>'✅ '+x.querySelector('span').textContent.trim()).join('\n');
   const nome=t('h3'),valor='R$ '+t('.price strong'),prazo=t('.prazo-t');
   const msg=en
     ?'Hello! I’d like the '+nome+' plan on Palcos Invisíveis.\n\n*'+nome+': '+valor+'*\n'+prazo+'\n\n*What’s included:*\n'+itens+'\n\nMy name and what I do: '
@@ -328,6 +244,33 @@ document.documentElement.lang='en';
 
 const NAMES={};const N=t=>t;
 const D={
+ 'Fotos e vídeo profissionais numa página só sua, para mostrar a quem quer contratar.':'Professional photos and video on a page of your own, to show to people looking to book.',
+ 'Fotos e vídeo feitos na mesma sessão.':'Photos and video made in the same session.',
+ 'Com biografia, repertório e botão de WhatsApp.':'With biography, repertoire and a WhatsApp button.',
+ 'Você aparece na busca do site e nos stories do @palcosinvisiveis.':'You appear in the site search and in the @palcosinvisiveis stories.',
+ 'Sua página no ar':'Your page goes live',
+ 'Divulgação':'Promotion',
+ 'Ver um portfólio pronto':'See a finished portfolio',
+ 'Para quem está iniciando.':'For those starting out.',
+ 'Para quem já está na estrada.':'For those already on the road.',
+ 'Para grupos, bandas e companhias.':'For groups, bands and companies.',
+ 'PDF com biografia, fotos, repertório, vídeo e contato, para enviar a casas de show, produtores, imprensa e editais.':'A PDF with biography, photos, repertoire, video and contact details, to send to venues, producers, the press and grant programmes.',
+ 'Dá para renovar?':'Can I renew?',
+ 'Sim, com um novo ensaio (planos acima) ou mantendo o que já fez:':'Yes, with a new shoot (plans above) or keeping the one you already did:',
+ 'Mais 6 meses':'6 more months',
+ 'Mais 1 ano':'1 more year',
+ 'Locação por conta do artista.':'Hire paid by the artist.',
+ 'Taxa à parte fora de São Paulo capital.':'Separate fee outside the city of São Paulo.',
+ 'Integral, por Pix ou cartão de crédito ou débito (com taxas da operadora).':'In full, by Pix or by credit or debit card (plus card processing fees).',
+ 'Você recebe as fotos, os vídeos e o press kit, se estiver no plano.':'You receive the photos, the videos and the press kit, if included in your plan.',
+ 'Página para compartilhar como portfólio':'A page to share as your portfolio',
+ 'O que acontece se eu não renovar?':'What happens if I don’t renew?',
+ 'Não. Vale para música, dança, teatro, circo, contação de histórias e outras artes.':'No. It’s for music, dance, theatre, circus, storytelling and other arts.',
+ 'No contato direto pelo site, não. Só há comissão se o contratante pedir que o projeto intermedeie, sempre combinada antes com todos.':'Not for direct contact through the site. A commission applies only if the client asks the project to act as an intermediary, always agreed beforehand with everyone.',
+ 'Não. Damos visibilidade e contato direto, mas a contratação depende do cliente e do artista.':'No. We provide visibility and direct contact, but each booking depends on the client and the artist.',
+ 'Sim. Textos e repertório, a cada 2 meses. WhatsApp e Instagram, em até 24 horas.':'Yes. Texts and repertoire, every 2 months. WhatsApp and Instagram, within 24 hours.',
+ 'Sua página sai do site ao fim do prazo. Você continua com as fotos e os vídeos que recebeu.':'Your page comes off the site when your plan ends. You keep the photos and videos you received.',
+ 'Escolha o seu plano e vamos marcar o ensaio.':'Choose your plan and let’s book the shoot.',
  'O que isso significa?':'What does this mean?',
  'Depois do ensaio, você recebe as suas fotos e o seu vídeo. O seu portfólio permanece online no site por 6 meses.':'After the shoot, you receive your photos and your video. Your portfolio stays online on the site for 6 months.',
  'Depois do ensaio, você recebe as suas fotos e o seu vídeo. O seu portfólio permanece online no site por 1 ano.':'After the shoot, you receive your photos and your video. Your portfolio stays online on the site for 1 year.',
