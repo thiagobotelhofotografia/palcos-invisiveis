@@ -31,6 +31,27 @@
 .pagar-nota{margin-top:26px;max-width:62ch;color:var(--muted);line-height:1.7}
 @media (max-width:560px){.pagar span{display:block;margin-top:6px}}
 .nota-desloc{font-size:14px;line-height:1.5;color:var(--muted);margin:10px 0 18px}</style>
+<style>
+.planos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch;margin-top:20px}
+.plano{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:26px;padding:36px 28px 28px;background:#151311}
+.plano.destaque{border-color:var(--gold);background:linear-gradient(160deg,#2a2219,#14110e)}
+.plano h3{font-size:32px;line-height:1.1;color:var(--gold)}
+.plano .price{margin:16px 0 6px}.plano .price strong{font-size:68px}.plano .price small{font-size:22px}
+.plano .quem{color:var(--muted);font-size:15.5px;line-height:1.55;margin:10px 0 0}@media (min-width:961px){.plano .quem{min-height:4.65em}}
+.plano .prazo{font-weight:600;color:var(--ink);margin:0 0 22px}
+.plano ul{list-style:none;padding:22px 0 0;margin:0 0 28px;border-top:1px solid var(--line);display:grid;gap:13px}
+.plano li{display:flex;gap:12px;font-size:15.5px;line-height:1.45}.plano li .ic{flex:none;color:var(--gold);font-size:17px;margin-top:3px}
+.plano .btn{width:100%;margin-top:auto}
+.renova{margin-top:32px;padding:32px 28px;border:1px solid var(--line);border-radius:26px;background:#151311}.renova h3{font-size:30px;line-height:1.12;margin:0 0 12px;color:var(--gold)}.renova p{color:var(--muted);font-size:15.5px;line-height:1.6;margin:0 0 8px}.renova .sim{color:var(--ink);font-size:17px}.renova-op{display:grid;grid-template-columns:1fr 1.5fr;gap:24px 48px;margin-top:20px;padding-top:24px;border-top:1px solid var(--line)}.renova-op h4{font:600 17px/1.4 var(--sans);color:var(--ink);margin:0 0 10px}.renova-v{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:20px}.renova-v>div+div{border-left:1px solid var(--line);padding-left:24px}.renova-v b{color:var(--ink);font-size:16px}.renova-v .price{margin:10px 0 6px}.renova-v .price strong{font-size:52px}.renova-v .price small{font-size:18px}.renova-v p{color:var(--ink);margin:0}
+@media (max-width:960px){.renova{max-width:520px}.renova-op{grid-template-columns:1fr}.renova-op>div+div{border-top:1px solid var(--line);padding-top:22px}.renova-v>div+div{padding-left:16px}.renova-v .price strong{font-size:44px}.obs{max-width:520px}}
+.obs{margin-top:32px;padding:30px 28px;border:1px solid var(--line);border-radius:22px}.obs h3{font-size:26px;line-height:1.1;margin:0 0 8px;color:var(--gold)}.obs dl{margin:0}.obs dl>div{display:grid;grid-template-columns:150px 1fr;gap:4px 20px;padding:14px 0;border-top:1px solid var(--line)}.obs dl>div:first-child{border-top:0}.obs dt{font-weight:600;color:var(--ink);font-size:15.5px}.obs dd{margin:0;color:var(--muted);font-size:15.5px;line-height:1.6}
+@media (max-width:600px){.obs{padding:26px 22px}.obs dl>div{grid-template-columns:1fr}}
+#valores .vant-t{margin:64px 0 24px;font-size:clamp(28px,3vw,40px);line-height:1.1}
+.vant{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-bottom:56px}
+.vant .ic{color:var(--gold);font-size:24px}.vant b{display:block;margin:12px 0 6px;font-size:18px;line-height:1.3;color:var(--ink)}.vant p{color:var(--muted);font-size:15.5px;line-height:1.65}
+#valores .nota-desloc{margin-top:22px}
+@media (max-width:960px){.planos{grid-template-columns:1fr;gap:28px;max-width:520px}.vant{grid-template-columns:1fr;gap:30px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#passos">Pular para o conteúdo</a>
@@ -75,7 +96,7 @@
 <span class="eyebrow rise d1">Para artistas · Turma piloto</span>
 <h1 class="rise d2" style="font-size:clamp(52px,9vw,148px);line-height:.92;letter-spacing:-.015em;margin:22px 0 28px">Seu talento merece<br/>um <em>portfólio</em> à altura.</h1>
 <div class="p-hero-row">
-<p class="lead rise d3">Fazemos um ensaio com você: 10 fotografias profissionais e um vídeo de apresentação de até 6 minutos. Esse material vira o seu portfólio aqui no site, numa página só sua, que apresenta o seu trabalho para quem quer contratar durante 6 meses.</p>
+<p class="lead rise d3">Fazemos um ensaio com você, com fotografias profissionais e vídeo de apresentação. Esse material vira o seu portfólio aqui no site, numa página só sua, que apresenta o seu trabalho para quem quer contratar.</p>
 <div class="actions rise d3">
 <a class="btn" href="#passos">Como funciona</a>
 <a class="btn ghost" href="#valores">Quanto&nbsp;custa</a>
@@ -84,8 +105,8 @@
 </div>
 </section>
 <div class="quickbar"><div class="wrap">
-<div class="qb"><small>O ensaio</small><b>10 fotos + 1 vídeo</b></div>
-<div class="qb"><small>No site</small><b>Portfólio ativo por 6 meses</b></div>
+<div class="qb"><small>O ensaio</small><b>10 a 25 fotos + vídeo</b></div>
+<div class="qb"><small>No site</small><b>6 meses ou 1 ano</b></div>
 <div class="qb"><small>Depois</small><b>Renova se quiser continuar</b></div>
 <div class="qb"><small>Contato</small><b>WhatsApp direto com você</b></div>
 </div></div>
@@ -93,13 +114,13 @@
 <div class="wrap">
 <div class="sec-head">
 <div><span class="eyebrow reveal">Como funciona</span><h2 class="h2 reveal">Um ensaio que vira <em>o seu portfólio.</em></h2></div>
-<p class="lead reveal">As fotos e o vídeo do ensaio vão para a sua página no Palcos Invisíveis e apresentam o seu trabalho para quem procura um artista. O portfólio fica ativo por 6 meses.</p>
+<p class="lead reveal">As fotos e o vídeo do ensaio vão para a sua página no Palcos Invisíveis e apresentam o seu trabalho para quem procura um artista. O portfólio fica ativo por 6 meses ou 1 ano, conforme o plano.</p>
 </div>
 <div class="timeline">
-<div class="tl reveal"><span class="n">01</span><h4>O ensaio</h4><p>Uma sessão para produzir 10 fotografias profissionais e gravar 1 vídeo de apresentação de até 6 minutos.</p></div>
+<div class="tl reveal"><span class="n">01</span><h4>O ensaio</h4><p>Uma sessão para produzir as fotografias profissionais e gravar o vídeo de apresentação do seu plano.</p></div>
 <div class="tl reveal" style="--d:.1s"><span class="n">02</span><h4>Seu portfólio no site</h4><p>As fotos e o vídeo vão para uma página só sua, com biografia, repertório e um botão de WhatsApp.</p></div>
-<div class="tl reveal" style="--d:.2s"><span class="n">03</span><h4>6 meses no ar</h4><p>Seu portfólio fica ativo e visível para quem quer contratar durante 6 meses.</p></div>
-<div class="tl reveal" style="--d:.3s"><span class="n">04</span><h4>Renovação, se quiser</h4><p>A renovação não é obrigatória. Para continuar no site, você renova o portfólio com um novo ensaio e ganha mais 6 meses no ar. Se não renovar, sua página sai do site.</p></div>
+<div class="tl reveal" style="--d:.2s"><span class="n">03</span><h4>No ar e nos stories</h4><p>Seu portfólio fica visível para quem quer contratar por 6 meses ou 1 ano. Nesse tempo, você também aparece nos stories do @palcosinvisiveis.</p></div>
+<div class="tl reveal" style="--d:.3s"><span class="n">04</span><h4>Renovação, se quiser</h4><p>A renovação não é obrigatória. Para continuar no site, você pode fazer um novo ensaio ou manter o que já fez. Se não renovar, sua página sai do site.</p></div>
 </div>
 </div>
 </section>
@@ -136,13 +157,14 @@
 <div class="wrap">
 <div class="sec-head">
 <div><span class="eyebrow reveal">O que você recebe</span><h2 class="h2 reveal">Tudo para <em>ser visto</em> e ser chamado.</h2></div>
-<p class="lead reveal">Um ensaio profissional, uma página só sua e seis meses de divulgação: tudo para você ser encontrado por quem quer contratar.</p>
+<p class="lead reveal">Um ensaio profissional, uma página só sua e divulgação nos stories: tudo para você ser encontrado por quem quer contratar.</p>
 </div>
 <div class="recebe-list" style="max-width:880px">
 <div><ul class="included">
-<li class="reveal"><svg class="ic"><use href="#i-user"></use></svg><div><b>Página individual no site</b><span>Seu portfólio com 10 fotos, um vídeo, biografia, linguagem artística, repertório e contato direto, publicado por até 6 meses.</span></div></li>
-<li class="reveal"><svg class="ic"><use href="#i-camera"></use></svg><div><b>10 fotos + 1 vídeo de até 6 minutos</b><span>Uma sessão de fotografia e gravação de um único vídeo de apresentação a cada contratação ou renovação semestral.</span></div></li>
-<li class="reveal"><svg class="ic"><use href="#i-info"></use></svg><div><b>Local do ensaio e agendamento</b><span>O valor do pacote não inclui locação de estúdio ou de qualquer outro espaço. Cabe ao artista escolher e providenciar o local, arcar com eventuais custos de locação e consultar a disponibilidade do fotógrafo antes de confirmar a sessão.</span></div></li>
+<li class="reveal"><svg class="ic"><use href="#i-user"></use></svg><div><b>Página individual no site</b><span>Seu portfólio com fotos, vídeo, biografia, linguagem artística, repertório e contato direto.</span></div></li>
+<li class="reveal"><svg class="ic"><use href="#i-camera"></use></svg><div><b>Ensaio de fotos e vídeo</b><span>De 10 a 25 fotografias profissionais e vídeo de apresentação, conforme o plano.</span></div></li>
+<li class="reveal"><svg class="ic"><use href="#i-play"></use></svg><div><b>Divulgação no Instagram</b><span>Enquanto o seu portfólio estiver ativo, você aparece nos stories do @palcosinvisiveis, em rodízio com os outros artistas.</span></div></li>
+<li class="reveal"><svg class="ic"><use href="#i-info"></use></svg><div><b>Local do ensaio e agendamento</b><span>O valor do plano não inclui locação de estúdio ou de qualquer outro espaço. Cabe ao artista escolher e providenciar o local, arcar com eventuais custos de locação e consultar a disponibilidade do fotógrafo antes de confirmar a sessão.</span></div></li>
 <li class="reveal"><svg class="ic"><use href="#i-wa"></use></svg><div><b>Botão de WhatsApp direto</b><span>Quem contrata chama você sem intermediários e sem comissão da plataforma.</span></div></li>
 <li class="reveal"><svg class="ic"><use href="#i-search"></use></svg><div><b>Busca por linguagem, instrumento e estilo</b><span>Seu perfil aparece para quem procura exatamente o que você faz.</span></div></li>
 <li class="reveal"><svg class="ic"><use href="#i-refresh"></use></svg><div><b>Manutenção da página</b><span>Repertório e descrição podem ser atualizados a cada 2 meses. Mudanças de WhatsApp ou Instagram são realizadas em até 24 horas após a solicitação.</span></div></li>
@@ -169,26 +191,30 @@
 <div class="wrap">
 <div class="sec-head">
 <div><span class="eyebrow reveal">Valores</span><h2 class="h2 reveal">Quanto custa <em>o seu portfólio.</em></h2></div>
-<p class="lead reveal">Um valor por semestre, com o ensaio e os 6 meses de portfólio ativo no site. Ao final, você decide se quer renovar.</p>
+<p class="lead reveal">Um plano para cada momento da carreira, todos com ensaio, página própria e divulgação nos stories. Ao final, você decide se quer renovar.</p>
 </div>
-<div class="artists-grid">
-<div><ul class="included">
-<li class="reveal"><svg class="ic"><use href="#i-camera"></use></svg><div><b>O que está incluído</b><span>10 fotografias profissionais, 1 vídeo de apresentação de até 6 minutos e sua página no Palcos Invisíveis por 6 meses.</span></div></li>
-<li class="reveal"><svg class="ic"><use href="#i-refresh"></use></svg><div><b>Renovação opcional</b><span>Não é obrigatório renovar. Mas, para continuar no site depois dos 6 meses, o portfólio precisa ser renovado com um novo ensaio.</span></div></li>
-<li class="reveal"><svg class="ic"><use href="#i-info"></use></svg><div><b>Local do ensaio</b><span>Locação de estúdio ou de espaço não está incluída. O artista providencia o local e confirma a disponibilidade do fotógrafo.</span></div></li>
-</ul></div>
-<aside aria-label="Valores para artistas" class="plan reveal"><span class="tag">Portfólio ativo por 6 meses</span><div class="price"><small>R$</small><strong>300</strong><span>valor total por semestre*</span></div><p class="nota-desloc">* Ensaios fora de São Paulo: custos de deslocamento à parte.</p><p class="small">Inclui <b>10 fotografias profissionais</b>, <b>1 vídeo de apresentação de até 6 minutos</b> e seu perfil publicado no Palcos Invisíveis por até 6 meses.</p><ul><li><svg class="ic"><use href="#i-check"></use></svg>Renovação opcional: para continuar no site depois de 6 meses, é só renovar o portfólio</li><li><svg class="ic"><use href="#i-check"></use></svg>Pix ou cartão: pagamento integral de R$ 300 (no cartão, acrescido das taxas da operadora)</li></ul><a class="btn" data-contact="projeto" href="#">Quero participar <svg class="ic"><use href="#i-arrow"></use></svg></a><p class="fine"><strong>Local do ensaio:</strong> locação não incluída. O artista providencia o espaço e confirma a disponibilidade do fotógrafo.</p><p class="fine">Para aparecer no site, o portfólio precisa estar ativo: dentro dos 6 meses e com os pagamentos em dia. A renovação não é obrigatória nem automática. Se quiser continuar, você renova para o semestre seguinte.</p></aside>
+<div class="planos">
+<article class="plano reveal"><h3>Primeiro Palco</h3><p class="quem">Para quem está iniciando e precisa do primeiro portfólio profissional.</p><div class="price"><small>R$</small><strong>400</strong></div><p class="prazo">6 meses com portfólio ativo no site</p><ul><li><svg class="ic"><use href="#i-check"></use></svg><span>10 fotos profissionais</span></li><li><svg class="ic"><use href="#i-check"></use></svg><span>1 vídeo de até 4 minutos</span></li><li><svg class="ic"><use href="#i-check"></use></svg><span>Página própria com WhatsApp direto</span></li><li><svg class="ic"><use href="#i-check"></use></svg><span>Divulgação nos stories do @palcosinvisiveis</span></li></ul><a class="btn ghost" data-contact="projeto" href="#">Quero este plano</a></article>
+<article class="plano reveal destaque"><h3>Pé na Estrada</h3><p class="quem">Para quem já está na estrada e quer mostrar mais do seu trabalho.</p><div class="price"><small>R$</small><strong>700</strong></div><p class="prazo">1 ano com portfólio ativo no site</p><ul><li><svg class="ic"><use href="#i-check"></use></svg><span>15 fotos profissionais</span></li><li><svg class="ic"><use href="#i-check"></use></svg><span>1 vídeo de até 6 minutos</span></li><li><svg class="ic"><use href="#i-check"></use></svg><span>Página própria com WhatsApp direto</span></li><li><svg class="ic"><use href="#i-check"></use></svg><span>Divulgação nos stories do @palcosinvisiveis</span></li></ul><a class="btn" data-contact="projeto" href="#">Quero este plano</a></article>
+<article class="plano reveal"><h3>Palco Completo</h3><p class="quem">Para grupos: bandas, duos, trupes e companhias.</p><div class="price"><small>R$</small><strong>1.200</strong></div><p class="prazo">1 ano com portfólio ativo no site</p><ul><li><svg class="ic"><use href="#i-check"></use></svg><span>25 fotos profissionais</span></li><li><svg class="ic"><use href="#i-check"></use></svg><span>1 vídeo de até 10 minutos</span></li><li><svg class="ic"><use href="#i-check"></use></svg><span>2 vídeos de até 1 minuto para stories</span></li><li><svg class="ic"><use href="#i-check"></use></svg><span>Press kit incluso</span></li><li><svg class="ic"><use href="#i-check"></use></svg><span>Página própria com WhatsApp direto</span></li><li><svg class="ic"><use href="#i-check"></use></svg><span>Divulgação nos stories do @palcosinvisiveis</span></li></ul><a class="btn ghost" data-contact="projeto" href="#">Quero este plano</a></article>
 </div>
+<div class="renova reveal"><h3>Após o período de ativação, tem como renovar?</h3><p class="sim">Sim, fazendo um novo ensaio ou mantendo o ensaio que já fez.</p><div class="renova-op"><div><h4>Se quiser fazer um novo ensaio</h4><p>É só contratar um dos três planos acima, com fotos e vídeos novos.</p></div><div><h4>Se quiser manter o ensaio que já fez, custa:</h4><div class="renova-v"><div><b>Semestral</b><div class="price"><small>R$</small><strong>180</strong></div><p>Mais 6 meses com portfólio ativo</p></div><div><b>Anual</b><div class="price"><small>R$</small><strong>300</strong></div><p>Mais 1 ano com portfólio ativo</p></div></div></div></div></div>
+<div class="obs reveal"><h3>Observações</h3><dl><div><dt>Estúdio</dt><dd>A locação de estúdio ou de outro espaço fica por conta do artista.</dd></div><div><dt>Deslocamento</dt><dd>Há taxa de deslocamento para ensaios fora de São Paulo capital.</dd></div><div><dt>Ensaio</dt><dd>As fotos e os vídeos são feitos na mesma sessão.</dd></div><div><dt>Pagamento</dt><dd>Pix ou cartão de crédito ou débito. No cartão, há acréscimo das taxas da operadora.</dd></div><div><dt>Entrega</dt><dd>Você recebe os arquivos das fotos e dos vídeos, e o press kit, se estiver no plano contratado.</dd></div></dl></div>
+<h3 class="vant-t reveal">Em todos os planos</h3>
+<div class="vant"><div class="reveal"><svg class="ic"><use href="#i-search"></use></svg><b>Site amplamente divulgado</b><p>O Palcos Invisíveis é divulgado o tempo todo, e o seu portfólio aparece nos stories do @palcosinvisiveis.</p></div><div class="reveal"><svg class="ic"><use href="#i-camera"></use></svg><b>Fotos e vídeo profissionais</b><p>Um ensaio feito para mostrar o seu trabalho com qualidade.</p></div><div class="reveal"><svg class="ic"><use href="#i-user"></use></svg><b>Uma página para compartilhar</b><p>Envie o link como seu portfólio: seu repertório e contato direto com o cliente, sem intermediários.</p></div></div>
+<ul class="included">
+<li class="reveal"><svg class="ic"><use href="#i-user"></use></svg><div><b>O que é press kit?</b><span>É a apresentação profissional do artista ou grupo em um só arquivo, em PDF: biografia, melhores fotos, repertório, link do vídeo e contato. Você envia para casas de show, produtores, imprensa e editais. Vem no plano Palco Completo.</span></div></li>
+</ul>
 </div>
 </section>
 <section class="section alt" id="pagamento"><div class="wrap">
 <div class="sec-head"><div><span class="eyebrow reveal">Pagamento</span><h2 class="h2 reveal">Pix ou <em>cartão.</em></h2></div></div>
 <div class="pagar reveal">
-<div class="linha"><h3>Pix</h3><p><b>R$ 300*</b></p></div>
-<div class="linha"><h3>Cartão de crédito</h3><p><b>R$ 300*</b> <span>+ taxas da operadora</span></p></div>
+<div class="linha"><h3>Pix</h3><p><b>Valor do plano*</b></p></div>
+<div class="linha"><h3>Cartão de crédito ou débito</h3><p><b>Valor do plano*</b> <span>+ taxas da operadora</span></p></div>
 </div>
-<p class="pagar-nota reveal">Pagamento integral. Você recebe as fotos e o vídeo depois de finalizados, e seu portfólio fica 6 meses no ar.</p>
-<p class="nota-desloc">* Ensaios fora de São Paulo: custos de deslocamento à parte.</p>
+<p class="pagar-nota reveal">Pagamento integral. Você recebe as fotos e o vídeo depois de finalizados.</p>
+<p class="nota-desloc">* Ensaios fora de São Paulo capital: taxa de deslocamento à parte.</p>
 </div></section>
 <section class="section" id="duvidas">
 <div class="wrap faq-grid">
@@ -199,16 +225,16 @@
 <div class="actions reveal"><a class="btn ghost" data-contact="projeto" href="#">Falar com o projeto <svg class="ic"><use href="#i-arrow"></use></svg></a></div>
 </div>
 <div class="faq reveal">
-<details open=""><summary>Quanto custa para o artista?<svg class="ic"><use href="#i-plus"></use></svg></summary><p>O investimento é de R$ 300 por semestre: 10 fotografias, um vídeo de apresentação de até 6 minutos e a página hospedada por até 6 meses. A renovação não é obrigatória. Se quiser continuar no site depois desse período, a renovação inclui um novo ensaio e mais 6 meses de portfólio ativo, pelo mesmo valor de R$ 300. Ensaios fora de São Paulo têm custos de deslocamento à parte.</p></details>
-<details><summary>Como posso pagar?<svg class="ic"><use href="#i-plus"></use></svg></summary><p>Você pode pagar R$ 300 à vista por Pix ou R$ 300 mais as taxas da operadora no cartão de crédito.</p></details>
+<details open=""><summary>Quanto custa para o artista?<svg class="ic"><use href="#i-plus"></use></svg></summary><p>São três planos: Primeiro Palco, para quem está iniciando, R$ 400, com 6 meses no site; Pé na Estrada, para quem já está na estrada, R$ 700, com 1 ano no site; e Palco Completo, para grupos, R$ 1.200, com 1 ano no site. A renovação não é obrigatória: mantendo o ensaio que já fez, custa R$ 180 por mais 6 meses ou R$ 300 por mais 1 ano. Ensaios fora de São Paulo capital têm taxa de deslocamento à parte.</p></details>
+<details><summary>Como posso pagar?<svg class="ic"><use href="#i-plus"></use></svg></summary><p>Você pode pagar o valor do plano à vista por Pix ou no cartão de crédito ou débito, com o acréscimo das taxas da operadora.</p></details>
 <details><summary>Preciso ser músico?<svg class="ic"><use href="#i-plus"></use></svg></summary><p>Não. A plataforma é para artistas de qualquer linguagem: música, dança, teatro, circo, palhaçaria, contação de histórias e outras artes de apresentação. Vale para quem trabalha em palcos, festas, eventos ou na rua.</p></details>
-<details><summary>Quantas fotos e vídeos eu recebo?<svg class="ic"><use href="#i-plus"></use></svg></summary><p>São 10 fotografias profissionais e um único vídeo de apresentação de até 6 minutos por contratação ou renovação semestral.</p></details>
+<details><summary>Quantas fotos e vídeos eu recebo?<svg class="ic"><use href="#i-plus"></use></svg></summary><p>No Primeiro Palco, 10 fotos e 1 vídeo de até 4 minutos. No Pé na Estrada, 15 fotos e 1 vídeo de até 6 minutos. No Palco Completo, 25 fotos, 1 vídeo de até 10 minutos e 2 vídeos de até 1 minuto para stories.</p></details>
 <details><summary>A plataforma cobra comissão das contratações?<svg class="ic"><use href="#i-plus"></use></svg></summary><p>No contato direto pelo site, não. Se um contratante preferir que o responsável pelo projeto selecione e intermedie a contratação, uma comissão poderá ser cobrada, sempre previamente acordada com todas as partes.</p></details>
 <details><summary>A plataforma garante contratações?<svg class="ic"><use href="#i-plus"></use></svg></summary><p>Não. Damos visibilidade, um portfólio profissional e um canal direto de contato, mas cada contratação depende do interesse e da combinação entre contratante e artista.</p></details>
 <details><summary>E as fotos e gravações em locais públicos?<svg class="ic"><use href="#i-plus"></use></svg></summary><p>Só publicamos imagens de quem autorizou o uso. As sessões são agendadas e seguem as regras de cada local, estação ou transporte; sempre que possível, acontecem no seu local de apresentação.</p></details>
 <details><summary>Quando começa?<svg class="ic"><use href="#i-plus"></use></svg></summary><p>Estamos formando a turma piloto, com cerca de 15 artistas. Chame a gente pelo botão “Quero participar” e conversamos sobre as próximas vagas.</p></details>
-<details><summary>Quando recebo os arquivos?<svg class="ic"><use href="#i-plus"></use></svg></summary><p>No Pix e no cartão, as 10 fotos e o vídeo são entregues após a produção e finalização.</p></details><details><summary>O ensaio inclui estúdio ou locação de espaço?<svg class="ic"><use href="#i-plus"></use></svg></summary><p>Não. O valor de R$ 300 não inclui custos de locação de estúdio ou de qualquer outro ambiente. O artista é responsável por encontrar e providenciar o local do ensaio, assumir eventuais despesas de locação e consultar a disponibilidade do fotógrafo para agendar a sessão.</p></details>
-<details><summary>Posso atualizar meu perfil?<svg class="ic"><use href="#i-plus"></use></svg></summary><p>Sim. Repertório, descrição e outras informações editoriais podem ser atualizados a cada 2 meses. Mudanças de WhatsApp ou Instagram são realizadas em até 24 horas após a solicitação.</p></details><details><summary>O que acontece se eu não renovar ou atrasar o pagamento?<svg class="ic"><use href="#i-plus"></use></svg></summary><p>A renovação não é obrigatória. Se você não renovar, sua página sai do site ao fim dos 6 meses. Para continuar aparecendo, o portfólio precisa estar ativo: dentro dos 6 meses e com os pagamentos em dia. Atrasos podem suspender a exibição do perfil até a regularização.</p></details></div>
+<details><summary>Quando recebo os arquivos?<svg class="ic"><use href="#i-plus"></use></svg></summary><p>As fotos e os vídeos são entregues após a produção e finalização, junto com o press kit, se estiver no plano contratado.</p></details><details><summary>O ensaio inclui estúdio ou locação de espaço?<svg class="ic"><use href="#i-plus"></use></svg></summary><p>Não. O valor do plano não inclui custos de locação de estúdio ou de qualquer outro ambiente. O artista é responsável por encontrar e providenciar o local do ensaio, assumir eventuais despesas de locação e consultar a disponibilidade do fotógrafo para agendar a sessão.</p></details>
+<details><summary>Posso atualizar meu perfil?<svg class="ic"><use href="#i-plus"></use></svg></summary><p>Sim. Repertório, descrição e outras informações editoriais podem ser atualizados a cada 2 meses. Mudanças de WhatsApp ou Instagram são realizadas em até 24 horas após a solicitação.</p></details><details><summary>O que acontece se eu não renovar ou atrasar o pagamento?<svg class="ic"><use href="#i-plus"></use></svg></summary><p>A renovação não é obrigatória. Se você não renovar, sua página sai do site ao fim do prazo do plano. Para continuar aparecendo, o portfólio precisa estar ativo: dentro do prazo e com os pagamentos em dia. Atrasos podem suspender a exibição do perfil até a regularização.</p></details></div>
 </div>
 </section>
 <section class="cta" id="participar">
@@ -274,6 +300,80 @@ document.documentElement.lang='en';
 
 const NAMES={};const N=t=>t;
 const D={
+ 'Fazemos um ensaio com você, com fotografias profissionais e vídeo de apresentação. Esse material vira o seu portfólio aqui no site, numa página só sua, que apresenta o seu trabalho para quem quer contratar.':'We do a photo shoot with you, with professional photographs and a showreel video. This material becomes your portfolio here on the site, on a page of your own that presents your work to people looking to book.',
+ '10 a 25 fotos + vídeo':'10 to 25 photos + video',
+ '6 meses ou 1 ano':'6 months or 1 year',
+ 'As fotos e o vídeo do ensaio vão para a sua página no Palcos Invisíveis e apresentam o seu trabalho para quem procura um artista. O portfólio fica ativo por 6 meses ou 1 ano, conforme o plano.':'The photos and video from the shoot go onto your page on Palcos Invisíveis and present your work to people looking for an artist. The portfolio stays live for 6 months or 1 year, depending on the plan.',
+ 'Uma sessão para produzir as fotografias profissionais e gravar o vídeo de apresentação do seu plano.':'One session to produce the professional photographs and record the showreel video in your plan.',
+ 'No ar e nos stories':'Online and in our stories',
+ 'Seu portfólio fica visível para quem quer contratar por 6 meses ou 1 ano. Nesse tempo, você também aparece nos stories do @palcosinvisiveis.':'Your portfolio stays visible to people looking to book for 6 months or 1 year. During that time, you also appear in the @palcosinvisiveis stories.',
+ 'A renovação não é obrigatória. Para continuar no site, você pode fazer um novo ensaio ou manter o que já fez. Se não renovar, sua página sai do site.':'Renewal is optional. To stay on the site, you can do a new shoot or keep the one you already did. If you don’t renew, your page is taken down.',
+ 'Um ensaio profissional, uma página só sua e divulgação nos stories: tudo para você ser encontrado por quem quer contratar.':'A professional shoot, a page of your own and promotion in our stories: everything you need to be found by people who want to book you.',
+ 'Seu portfólio com fotos, vídeo, biografia, linguagem artística, repertório e contato direto.':'Your portfolio with photos, video, biography, art form, repertoire and direct contact.',
+ 'Ensaio de fotos e vídeo':'Photo and video shoot',
+ 'De 10 a 25 fotografias profissionais e vídeo de apresentação, conforme o plano.':'From 10 to 25 professional photographs and a showreel video, depending on the plan.',
+ 'Divulgação no Instagram':'Promotion on Instagram',
+ 'Enquanto o seu portfólio estiver ativo, você aparece nos stories do @palcosinvisiveis, em rodízio com os outros artistas.':'While your portfolio is active, you appear in the @palcosinvisiveis stories, in rotation with the other artists.',
+ 'O valor do plano não inclui locação de estúdio ou de qualquer outro espaço. Cabe ao artista escolher e providenciar o local, arcar com eventuais custos de locação e consultar a disponibilidade do fotógrafo antes de confirmar a sessão.':'The plan price does not include studio or any other venue hire. The artist chooses and arranges the location, covers any hire costs and checks the photographer’s availability before confirming the session.',
+ 'Um plano para cada momento da carreira, todos com ensaio, página própria e divulgação nos stories. Ao final, você decide se quer renovar.':'A plan for each stage of your career, all with a shoot, a page of your own and promotion in our stories. At the end, you decide whether to renew.',
+ 'Para quem está iniciando e precisa do primeiro portfólio profissional.':'For those starting out who need their first professional portfolio.',
+ 'Para quem já está na estrada e quer mostrar mais do seu trabalho.':'For those already on the road who want to show more of their work.',
+ 'Para grupos: bandas, duos, trupes e companhias.':'For groups: bands, duos, troupes and companies.',
+ 'Primeiro Palco':'First Stage',
+ '6 meses com portfólio ativo no site':'6 months with your portfolio live on the site',
+ '10 fotos profissionais':'10 professional photos',
+ '1 vídeo de até 4 minutos':'1 video of up to 4 minutes',
+ 'Pé na Estrada':'On the Road',
+ '1 ano com portfólio ativo no site':'1 year with your portfolio live on the site',
+ '15 fotos profissionais':'15 professional photos',
+ '1 vídeo de até 6 minutos':'1 video of up to 6 minutes',
+ 'Palco Completo':'Full Stage',
+ '25 fotos profissionais':'25 professional photos',
+ '1 vídeo de até 10 minutos':'1 video of up to 10 minutes',
+ '2 vídeos de até 1 minuto para stories':'2 videos of up to 1 minute for stories',
+ 'Press kit incluso':'Press kit included',
+ 'O que é press kit?':'What is a press kit?',
+ 'Página própria com WhatsApp direto':'Your own page with direct WhatsApp',
+ 'Divulgação nos stories do @palcosinvisiveis':'Promotion in the @palcosinvisiveis stories',
+ 'Quero este plano':'I want this plan',
+ 'Press kit':'Press kit',
+ 'É a apresentação profissional do artista ou grupo em um só arquivo, em PDF: biografia, melhores fotos, repertório, link do vídeo e contato. Você envia para casas de show, produtores, imprensa e editais. Vem no plano Palco Completo.':'It is the professional presentation of an artist or group in a single PDF file: biography, best photos, repertoire, video link and contact details. You send it to venues, producers, the press and grant programmes. It comes with the Full Stage plan.',
+ 'Estúdio':'Studio',
+ 'A locação de estúdio ou de outro espaço fica por conta do artista.':'Studio or venue hire is paid by the artist.',
+ 'Deslocamento':'Travel',
+ 'Há taxa de deslocamento para ensaios fora de São Paulo capital.':'A travel fee applies to shoots outside the city of São Paulo.',
+ 'Ensaio':'Shoot',
+ 'As fotos e os vídeos são feitos na mesma sessão.':'Photos and videos are made in the same session.',
+ 'Pix ou cartão de crédito ou débito. No cartão, há acréscimo das taxas da operadora.':'Pix, credit card or debit card. Card payments include the card processing fees.',
+ 'Entrega':'Delivery',
+ 'Você recebe os arquivos das fotos e dos vídeos, e o press kit, se estiver no plano contratado.':'You receive the photo and video files, plus the press kit if it is included in your plan.',
+ 'Observações':'Please note',
+ 'Semestral':'Six-month',
+ 'Mais 6 meses com portfólio ativo':'6 more months with your portfolio live',
+ 'Anual':'Yearly',
+ 'Mais 1 ano com portfólio ativo':'1 more year with your portfolio live',
+ 'Após o período de ativação, tem como renovar?':'Can I renew after my active period ends?',
+ 'Sim, fazendo um novo ensaio ou mantendo o ensaio que já fez.':'Yes, by doing a new shoot or by keeping the shoot you already did.',
+ 'Se quiser fazer um novo ensaio':'If you want to do a new shoot',
+ 'É só contratar um dos três planos acima, com fotos e vídeos novos.':'Just choose one of the three plans above, with new photos and videos.',
+ 'Se quiser manter o ensaio que já fez, custa:':'If you want to keep the shoot you already did, it costs:',
+ 'Site amplamente divulgado':'Widely promoted site',
+ 'O Palcos Invisíveis é divulgado o tempo todo, e o seu portfólio aparece nos stories do @palcosinvisiveis.':'Palcos Invisíveis is promoted all the time, and your portfolio appears in the @palcosinvisiveis stories.',
+ 'Fotos e vídeo profissionais':'Professional photos and video',
+ 'Um ensaio feito para mostrar o seu trabalho com qualidade.':'A shoot made to show your work at its best.',
+ 'Uma página para compartilhar':'A page to share',
+ 'Envie o link como seu portfólio: seu repertório e contato direto com o cliente, sem intermediários.':'Send the link as your portfolio: your repertoire and direct contact with the client, with no middlemen.',
+ 'Em todos os planos':'In every plan',
+ 'Valor do plano*':'Plan price*',
+ 'Pagamento integral. Você recebe as fotos e o vídeo depois de finalizados.':'Full payment. You receive the photos and video once they are finished.',
+ '* Ensaios fora de São Paulo capital: taxa de deslocamento à parte.':'* Shoots outside the city of São Paulo: travel fee charged separately.',
+ 'Cartão de crédito ou débito':'Credit or debit card',
+ 'São três planos: Primeiro Palco, para quem está iniciando, R$ 400, com 6 meses no site; Pé na Estrada, para quem já está na estrada, R$ 700, com 1 ano no site; e Palco Completo, para grupos, R$ 1.200, com 1 ano no site. A renovação não é obrigatória: mantendo o ensaio que já fez, custa R$ 180 por mais 6 meses ou R$ 300 por mais 1 ano. Ensaios fora de São Paulo capital têm taxa de deslocamento à parte.':'There are three plans: First Stage, for those starting out, R$ 400, with 6 months on the site; On the Road, for those already on the road, R$ 700, with 1 year on the site; and Full Stage, for groups, R$ 1,200, with 1 year on the site. Renewal is optional: keeping the shoot you already did, it costs R$ 180 for 6 more months or R$ 300 for 1 more year. Shoots outside the city of São Paulo have a separate travel fee.',
+ 'Você pode pagar o valor do plano à vista por Pix ou no cartão de crédito ou débito, com o acréscimo das taxas da operadora.':'You can pay the plan price upfront by Pix (Brazilian instant transfer) or by credit or debit card, plus card processing fees.',
+ 'No Primeiro Palco, 10 fotos e 1 vídeo de até 4 minutos. No Pé na Estrada, 15 fotos e 1 vídeo de até 6 minutos. No Palco Completo, 25 fotos, 1 vídeo de até 10 minutos e 2 vídeos de até 1 minuto para stories.':'First Stage: 10 photos and 1 video of up to 4 minutes. On the Road: 15 photos and 1 video of up to 6 minutes. Full Stage: 25 photos, 1 video of up to 10 minutes and 2 videos of up to 1 minute for stories.',
+ 'As fotos e os vídeos são entregues após a produção e finalização, junto com o press kit, se estiver no plano contratado.':'The photos and videos are delivered once produced and finalised, together with the press kit if it is included in your plan.',
+ 'Não. O valor do plano não inclui custos de locação de estúdio ou de qualquer outro ambiente. O artista é responsável por encontrar e providenciar o local do ensaio, assumir eventuais despesas de locação e consultar a disponibilidade do fotógrafo para agendar a sessão.':'No. The plan price does not include studio or any other venue hire. The artist is responsible for finding and arranging the shoot location, covering any hire costs and checking the photographer’s availability to schedule the session.',
+ 'A renovação não é obrigatória. Se você não renovar, sua página sai do site ao fim do prazo do plano. Para continuar aparecendo, o portfólio precisa estar ativo: dentro do prazo e com os pagamentos em dia. Atrasos podem suspender a exibição do perfil até a regularização.':'Renewal is optional. If you don’t renew, your page comes off the site when your plan ends. To keep appearing, the portfolio must be active: within the plan period and with payments up to date. Late payments may suspend the profile until they are settled.',
  'Pagamento integral. Você recebe as fotos e o vídeo depois de finalizados, e seu portfólio fica 6 meses no ar.':'Full payment. You receive the photos and video once they are finished, and your portfolio stays live for 6 months.','Pix ou':'Pix or','cartão.':'card.','+ taxas da operadora':'+ card processing fees','R$ 300*':'R$ 300*',
  'Quanto\u00a0custa':'How much it costs',
  '* Ensaios fora de São Paulo: custos de deslocamento à parte.':'* Shoots outside São Paulo: travel costs charged separately.','valor total por semestre*':'total per six months*',
